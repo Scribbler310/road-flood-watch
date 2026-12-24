@@ -1,0 +1,13 @@
+/data/
+/models/
+/runs/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+node_modules/
+/web/dist/
+*.safetensors
+*.pt
+*.onnx
