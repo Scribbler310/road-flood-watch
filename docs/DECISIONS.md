@@ -32,3 +32,7 @@
 ## Open for Phase 2
 
 - The training sets hold almost only flooded pictures (1 of 1,474 has under 1% water). Dry and wet roads must be added or the model will see floods everywhere. Candidates: Caltrans road cameras, stored locally, and the TinyCamML dry camera I2024.
+
+## While labelling (2026-12-24)
+
+17. **Caltrans pictures for dry and wet roads:** 60 cameras in six districts, one picture each every 40 minutes for about 16 hours, to cover day and night. Local only. They have no water masks and will be checked by eye before any is used as "no water".
