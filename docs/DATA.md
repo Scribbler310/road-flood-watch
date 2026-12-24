@@ -5,3 +5,16 @@
 - **USGS NIMS**: "for the most part, is in the public domain". Credit USGS.
 - **ATXfloods**: no terms for pictures found on the site. Do not store or publish yet. A few were viewed once in Phase 0 and deleted.
 - **FRED**: CC BY-NC-SA 4.0, access request needed.
+
+## Added after the literature review (2026-12-24)
+
+- **TinyCamML**, zenodo.org/records/16740295, CC BY 4.0, 13.28 GB, 17,448 files. Read without a full download: file list, plus about 30 sample pictures.
+  - 8,724 files are in "flooded" folders. **5,340 of them are computer-painted floods** (`_flood_640.png`). The Zenodo page does not mention this.
+  - Real flooded pictures from fixed cameras: 1,776 (CAM_BF_01 451 over 22 days, CAM_CB_01 107 over 5, CAM_CB_03 798 over 6, files named by timestamp 420 over 17). CAM_CB_01 and the timestamp files appear to show the same street.
+  - By file name, about 1,590 source pictures appear in more than one of train, val and test. Do not use its split.
+  - In the samples, "flooded" ranges from a covered road to a puddle beside a dry lane.
+  - Only the pictures needed can be fetched from inside the zip, so the full download is not required.
+- **Urban Flood Image Dataset** (Wang), HydroShare 24866122a6ee456c8f7c80aa87a9abcb, CC BY 4.0, 109 MB. 1,328 pictures with water masks: Deepflood 1,040, Sazara 253, WebCOOS 35. WebCOOS is one road camera on 30 Sep 2022. Many of the others look like news photos, so do not republish them.
+- **Recife in-car floods**, Zenodo 24731889, CC BY 4.0, 2.7 GB, 2,543 frames. Masks were made by a model, not by hand.
+- **Roadway Flooding**, Mendeley t395bwcvbw, 441 pictures with masks. Licence not confirmed.
+- **floodX**, Zenodo 830501, CC BY 4.0, 1.97 GB. A flood training site, not public roads.

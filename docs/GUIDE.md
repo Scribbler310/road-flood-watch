@@ -21,3 +21,16 @@ FAILED: the DriveTexas services answer but hold no records. Their metadata shows
 **Verify:** the first command returns 27 cameras, each with recent `created_at` times.
 
 Results are in inventory.md. Next step: literature review, then approval of DECISIONS.md.
+
+## Literature review check (2026-12-24)
+
+**What and why:** the review was written by Gemini, so its key sources were checked before changing the plan.
+
+- Confirmed: BayFlood (arXiv 2503.14754) precision, 0.658 for a 13B model with no training against 0.464 for a trained one. Moy de Vitry 2019: six videos, correlation 0.75, then 0.85 after retraining on seven frames per video.
+- Not checked: TinyCamML's 90% recall and 237 false positives. The paper's site returned an empty page.
+- Wrong: the review said the Recife in-car set could not be found. It is Zenodo 24731889.
+- Missed: most TinyCamML "flooded" pictures are computer-painted.
+
+**Concept:** a zip file keeps its file list at the end, so HTTP range requests can list it and take out single files without downloading the rest.
+
+FAILED: reading full-size samples one after another ran out of time. Fetching only each file's bytes, four at a time, worked.
