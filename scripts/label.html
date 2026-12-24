@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Label roads</title><style>
+body{margin:0;background:#1c1f22;color:#eee;font:16px system-ui;display:flex;flex-direction:column;height:100vh}
+#pic{flex:1;min-height:0;display:flex;justify-content:center;padding:8px}img{max-width:100%;max-height:100%;object-fit:contain}
+#bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-items:center;justify-content:center}
+button{font:inherit;color:#eee;background:#33383d;border:2px solid #33383d;border-radius:6px;padding:8px 12px;cursor:pointer}
+button.on{border-color:#ffd24a}b{color:#ffd24a;margin-right:6px}</style>
+<div id=pic><img id=im alt="road picture"></div><div id=bar></div><script>
+const H=__HELP__;let n=0,s={},rain=false,busy=false;const bar=document.getElementById('bar'),im=document.getElementById('im');
+function btn(k,t,f,on){const e=document.createElement('button'),b=document.createElement('b');b.textContent=k;e.append(b,t);if(on)e.className='on';e.onclick=()=>{f();e.blur()};bar.append(e)}
+function draw(){bar.replaceChildren();const c=document.createElement('span');c.textContent=s.done+' of '+s.total+' done';bar.append(c);
+if(n>=s.total){im.removeAttribute('src');const d=document.createElement('span');d.textContent='All done. You can close this page.';bar.append(d);btn('\u2190','Back',()=>go(n-1));return}
+const old=s.answers[n];for(const k of ['1','2','3','4','5','0'])btn(k,H[k],()=>save(k),old&&old.key==k);
+btn('R','Drops on lens',()=>{rain=!rain;draw()},rain);btn('\u2190','Back',()=>go(n-1))}
+function go(k){n=Math.max(0,Math.min(s.total,k));const o=s.answers[n];rain=!!(o&&o.rain);if(n<s.total){im.src='/pic/'+n;new Image().src='/pic/'+(n+1)}draw()}
+async function save(k){if(busy||n>=s.total)return;busy=true;try{const r=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n,key:k,rain})});
+if(!r.ok)throw 0;if(!s.answers[n])s.done++;s.answers[n]={key:k,rain};go(n+1)}catch(e){alert('Not saved. Is label.py still running?')}busy=false}
+onkeydown=e=>{if(e.repeat||e.ctrlKey||e.metaKey||!s.total)return;if(H[e.key])save(e.key);else if(e.key.toLowerCase()=='r'&&n<s.total){rain=!rain;draw()}else if(e.key=='ArrowLeft'||e.key=='Backspace'){e.preventDefault();go(n-1)}}
+fetch('/state').then(r=>r.json()).then(x=>{s=x;let k=0;while(k<s.total&&s.answers[k])k++;go(k)})
+</script>

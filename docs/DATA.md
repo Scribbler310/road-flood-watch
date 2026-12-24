@@ -15,6 +15,19 @@
   - In the samples, "flooded" ranges from a covered road to a puddle beside a dry lane.
   - Only the pictures needed can be fetched from inside the zip, so the full download is not required.
 - **Urban Flood Image Dataset** (Wang), HydroShare 24866122a6ee456c8f7c80aa87a9abcb, CC BY 4.0, 109 MB. 1,328 pictures with water masks: Deepflood 1,040, Sazara 253, WebCOOS 35. WebCOOS is one road camera on 30 Sep 2022. Many of the others look like news photos, so do not republish them.
-- **Recife in-car floods**, Zenodo 24731889, CC BY 4.0, 2.7 GB, 2,543 frames. Masks were made by a model, not by hand.
-- **Roadway Flooding**, Mendeley t395bwcvbw, 441 pictures with masks. Licence not confirmed.
+- **Recife in-car floods**, Zenodo 24731889, CC BY 4.0, 2.7 GB, 2,543 frames. Masks were made by a model, not by hand. Not used: it is one 42-second video of one street.
+- **Roadway Flooding**, Mendeley t395bwcvbw, CC BY 4.0, 441 pictures with masks.
 - **floodX**, Zenodo 830501, CC BY 4.0, 1.97 GB. A flood training site, not public roads.
+
+## Training masks after removing duplicates
+
+| Source | Kept | Use |
+| --- | --- | --- |
+| Deepflood | 1,037 | train |
+| Sazara | 253 | train |
+| Roadway Flooding | 184 | train (254 of its 441 pictures are also in Sazara) |
+| WebCOOS | 35 | test |
+
+TinyCamML pictures can show people and number plates. They stay in data/, which git ignores, and are never published.
+
+**ATXfloods terms:** still not confirmed. Two City of Austin addresses tried for terms returned 404. A second review says the city reserves rights not expressly granted, but gave no link.

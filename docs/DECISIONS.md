@@ -1,6 +1,6 @@
 # Decisions
 
-## Plan v2, 2026-12-24, after the literature review. Waiting for approval
+## Plan v2, 2026-12-24, after the literature review. Approved 2026-12-24 with the two changes below
 
 **What it is:** software that watches road cameras a city already has and puts the few that show water on the road in front of an operator. A person decides on closures. It does not issue public warnings.
 
@@ -16,4 +16,19 @@
 8. **Main live number:** false alarms per camera per week, split into dry, wet and night. There may be no real flood while it runs, so flood detection is measured on the recorded pictures.
 9. **Closure record: ATXfloods status changes**, because the DriveTexas service is empty.
 
-Phase 1 has not started.
+## Changes made on approval
+
+10. **Dry picture for Austin cameras: in memory only.** The first picture after start-up is not trusted, because the road could already be under water. A picture becomes the reference only when ATXfloods lists the crossing as open, no recent rain is reported nearby, and the model sees a clear road in several pictures in a row. One is kept for day and one for night, and both are lost on restart. Until there is one, the log says "no reference" and the second-stage check runs on the current picture alone.
+11. **Log for every Austin picture, no image:** time, camera, model version, road-water share, whether a reference existed, second-stage answer, final output, ATXfloods status, and gaps when a camera was down. False alarms per camera per week need the hours watched, so gaps are recorded too.
+12. **CAM_BF_01 is the locked test camera.** It is in a different town from the others, with 22 days of published flood labels. It is not used for training, thresholds or prompt wording, and is scored once at the end. CAM_CB_01 and the timestamp files show the same street, so both stay on the tuning side.
+13. **300 labels, not a random draw:** 140 locked and 160 for tuning, spread over camera, day and night, published label, water score and lens rain. SigLIP2 sorts the pictures so rare kinds are included. Because of this, the mix does not match real life, so precision on this set is not the precision to expect live.
+
+## Phase 1 choices
+
+14. **Own labelling page instead of Label Studio or CVAT.** One key press per picture is all that is needed, and it hides the dataset's label.
+15. **WebCOOS (35 pictures, one fixed road camera, one day) is kept out of training** to test water outlines.
+16. **River camera pairs are left out of Phase 1**, because the gauge loss is now optional.
+
+## Open for Phase 2
+
+- The training sets hold almost only flooded pictures (1 of 1,474 has under 1% water). Dry and wet roads must be added or the model will see floods everywhere. Candidates: Caltrans road cameras, stored locally, and the TinyCamML dry camera I2024.
