@@ -62,3 +62,5 @@ FAILED: Sazara first gave 253 pictures without masks. Its masks are named label_
 - *Locked test camera:* if settings are tuned while looking at a camera, its score flatters the model. One camera is left untouched until the end.
 - *Stratified sample:* taking some of every kind, so rare ones such as night floods are present.
 - *Repeat labels:* labelling a few pictures twice shows how often one person agrees with themselves. No model can be judged more finely than that.
+
+**Result:** 720 pictures downloaded, 6 failed the first time and worked on a rerun. Queue: 300 pictures (140 locked, 160 tuning; 186 day, 94 night, 20 with an unreliable clock) plus 20 repeats. The published label is flooded for 172 and not flooded for 128.
