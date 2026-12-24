@@ -17,6 +17,7 @@ Edge cases:
 - Shine is not water. Standing water usually hides the lane paint or shows a sharp mirror image with a clear edge.
 - Paint that is visible under clear water still counts as water.
 - At night, judge only what the lights show. If the road cannot be seen, press 0.
+- Between 2 and 3, press 3 if you can point to a patch of water with a clear edge, otherwise 2. Both count as road clear. (Added after the first 20 labels.)
 - Between 3 and 4, ask whether a car keeping its lane would touch the water.
 
 The page hides the dataset's own label and any model score, so they cannot sway the answer. Twenty pictures come up twice to measure how consistent the labels are.
