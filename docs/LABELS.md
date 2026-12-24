@@ -18,6 +18,6 @@ Edge cases:
 - Paint that is visible under clear water still counts as water.
 - At night, judge only what the lights show. If the road cannot be seen, press 0.
 - Between 2 and 3, press 3 if you can point to a patch of water with a clear edge, otherwise 2. Both count as road clear. (Added after the first 20 labels.)
-- Between 3 and 4, ask whether a car keeping its lane would touch the water.
+- Between 3 and 4, ask whether a car keeping its lane would touch the water. Go by where the water is, not how deep it looks: in the lane is 4 even if it may be shallow, avoidable at the edge is 3 even if it may be deep. (Depth note added during labelling.)
 
 The page hides the dataset's own label and any model score, so they cannot sway the answer. Twenty pictures come up twice to measure how consistent the labels are.
