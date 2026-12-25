@@ -22,7 +22,7 @@ Edge cases:
 
 The page hides the dataset's own label and any model score, so they cannot sway the answer. Twenty pictures come up twice to measure how consistent the labels are.
 
-## Second look at the locked camera (2026-12-24, proposed)
+## Second look at the locked camera (2026-12-24)
 
 The locked camera shows parking bays beside a driving lane. The rules did not say which one decides between 3 and 4.
 - Water only in the parking bays, driving lane clear: 3.

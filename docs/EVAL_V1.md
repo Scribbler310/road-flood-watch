@@ -1,4 +1,4 @@
-# Datasheet: eval_v1 (frozen 2026-12-24)
+# Datasheet: eval_v1 (frozen 2026-12-24, replaced by eval_v2)
 
 **File:** `labels/eval_v1.csv`, 207 pictures. SHA-256 `084df75045a3903af77e1e91bd4912b90e86d8b2e6efd248f97d4ec60cf483a8`. Each row also holds the hash of its picture. The file is never edited. Any change becomes `eval_v2`.
 

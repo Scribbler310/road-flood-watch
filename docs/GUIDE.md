@@ -80,3 +80,17 @@ FAILED: the first Caltrans trial saved 16 "Temporarily Unavailable" cards as if 
 **Result:** labelling stopped at 207 of 300. Output matched on 20 of 20 repeats. Water on the road: 18 locked and 23 tuning pictures. By the stricter rule, many pictures the dataset calls flooded count as road clear, because a car can pass.
 
 FAILED: the 20 repeats suggested steady labels, but 14 of 87 pairs taken within 30 minutes on the locked camera had different outputs. Found by comparing neighbours in time before freezing eval_v2. Fix: DECISIONS 21.
+
+**eval_v2** (same day):
+
+```bash
+.venv/Scripts/python scripts/choose_extra.py     # 60 more locked pictures
+.venv/Scripts/python scripts/label.py labels/labels_v2.csv 8765 labels/queue_v2.json
+.venv/Scripts/python scripts/choose_review.py    # clashing labels, in time order
+.venv/Scripts/python scripts/label.py labels/labels_review.csv 8765 labels/queue_review.json
+.venv/Scripts/python scripts/build_eval_v2.py    # once only
+```
+
+**Concept:** repeats test memory as well as judgement. Comparing pictures taken minutes apart is a harder test of whether a rule is clear.
+
+**Verify:** `sha256sum labels/eval_v2.csv` matches the value in EVAL_V2.md.
