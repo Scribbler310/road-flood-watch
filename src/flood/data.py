@@ -11,6 +11,11 @@ CALTRANS_OUT = {
     "hwy80atchilesrdjeoeb3", "i710954northofsr47", "sr22155grandstreet", "tv958sr84atkgotowers",
     "tv984i80atatchadbournerd", "tvr29i580lowerdeckpier34", "us101southofsr36lookingnorthc013",
 }  # fmt: skip
+# Too dark or glaring after sunset to see the road, so "no water" cannot be checked there
+BLIND_AT_NIGHT = {
+    "hwy50atwrightslake1", "sr53nof29jctlookingsouth", "us101sofhoplandlookingsouth", "tvb34sr17atlosgatosfarmsdr",
+}  # fmt: skip
+SUNSET, CHECKED_UNTIL = "2026-12-25T00:45", "2026-12-25T04:30"  # UTC. Later pictures have not been checked by eye
 
 
 def read(path):
@@ -40,6 +45,11 @@ def masks(part: str) -> list[dict]:
 
 
 def no_water() -> list[str]:
-    """Caltrans road pictures, dry or wet, with no standing water."""
-    rows = read("data/caltrans/index.csv")
-    return [r["path"] for r in rows if Path(r["path"]).parent.name not in CALTRANS_OUT]
+    """Caltrans road pictures, dry or wet, with no standing water. Only the ones checked by eye."""
+    out = []
+    for r in read("data/caltrans/index.csv"):
+        camera, t = Path(r["path"]).parent.name, r["time_utc"]
+        if camera in CALTRANS_OUT or t > CHECKED_UNTIL or (camera in BLIND_AT_NIGHT and t > SUNSET):
+            continue
+        out.append(r["path"])
+    return out
