@@ -5,6 +5,7 @@ import { kind } from './Watch'
 
 const SHAPE: Record<string, string> = {
   water: '<path d="M16 2 30 16 16 30 2 16z"/><path class="w" d="M8 14.500q2-3 4 0t4 0 4 0 4 0M10 20q1.500-3 3 0t3 0 3 0 3 0"/>',
+  some: '<circle cx="16" cy="16" r="10"/><path class="w" d="M9 16.500q1.750-3 3.500 0t3.500 0 3.500 0 3.500 0"/>',
   clear: '<circle cx="16" cy="16" r="9"/>',
   unsure: '<circle cx="16" cy="16" r="9"/><path class="w" d="M13.500 14q0-2.500 2.500-2.500t2.500 2.200q0 1.600-2.500 2.600v1m0 2v1"/>',
   off: '<circle cx="16" cy="16" r="8"/><path class="w" d="m12 12 8 8"/>',

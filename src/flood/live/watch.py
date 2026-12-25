@@ -7,7 +7,7 @@ from collections import deque
 import numpy as np
 
 from flood.live import look
-from flood.live.state import MAX_CUT, Camera
+from flood.live.state import SOME, Camera
 from flood.tinycam import sun_elevation
 from flood.views import outlines
 
@@ -55,7 +55,7 @@ class Watch:
         state = self.state.see(score, trusted_clear=clear_outside)
         if score is not None:
             self.sharp[night].append(look.sharpness(gray))
-            if clear_outside and state == "clear" and score < MAX_CUT:
+            if clear_outside and state != "water" and score < SOME[1]:
                 self.trusted += 1
             else:
                 self.trusted = 0

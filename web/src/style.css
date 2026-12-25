@@ -42,6 +42,7 @@ section > h2 ~ h2 { margin-top: 28px; }
 small { color: var(--soft); font-size: 14px; }
 .list i { width: 13px; height: 13px; border-radius: 50%; flex: none; background: var(--clear); }
 .list i.water { background: var(--sign); border: 2px solid var(--ink); border-radius: 0; rotate: 45deg; width: 15px; height: 15px; }
+.list i.some { background: var(--water); }
 .list i.unsure { background: #fff; border: 3px solid var(--clear); }
 .list i.off { background: #c3ccd2; }
 .state { font-weight: 700; display: inline-block; margin-top: 4px; }
@@ -74,6 +75,7 @@ dd { margin: 0; font-size: 21px; font-weight: 700; font-variant-numeric: tabular
 .pin .w { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
 .pin.water > svg > :first-child { fill: var(--sign); stroke: var(--ink); }
 .pin.water .w { stroke: var(--ink); }
+.pin.some > svg > :first-child { fill: var(--water); }
 .pin.off > svg > :first-child { fill: #98a4ac; }
 .pin.chosen > svg > :first-child { stroke: var(--ink); stroke-width: 3.5; }
 .closed circle { fill: var(--bad); stroke: #fff; stroke-width: 1.5; } .closed path { stroke: #fff; stroke-width: 2.6; }

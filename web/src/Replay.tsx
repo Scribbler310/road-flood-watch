@@ -29,7 +29,7 @@ export function Replay() {
       <p className="banner"><b>Replay</b>, not live. Recorded {dayClock(s.time, ZONE)}, {new Date(s.time).getFullYear()}</p>
       <Outlined src={s.picture} alt={`Recorded picture, ${dayClock(s.time, ZONE)}`} road={data.road} />
       <div className="under">
-        <p className={`state ${s.state === 'water' ? 'water' : s.state === 'clear' ? 'clear' : 'unsure'}`}>{s.state === 'water' ? 'Water on the road' : s.state === 'clear' ? 'Road clear' : `Not sure: ${s.note}`}</p>
+        <p className={`state ${s.state === 'water' ? 'water' : s.state === 'not sure' ? 'unsure' : 'clear'}`}>{s.state === 'water' ? 'Water on the road' : s.state === 'some water' ? 'Some water, below the alert line' : s.state === 'clear' ? 'Road clear' : `Not sure: ${s.note}`}</p>
         <div className="verdict">
           <button className="go" onClick={() => setPlay(!play)}>{play ? 'Pause' : 'Play'}</button>
           <button disabled={!next} onClick={() => next && setAt(data.steps.findIndex(x => x.time >= next.started))}>Next alert</button>

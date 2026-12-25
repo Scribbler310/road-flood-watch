@@ -1,62 +1,80 @@
-"""Turns one score per picture into a steady camera state and alerts. Plain Python, no pictures, easy to test.
+"""Turns one score per picture into a steady camera state. Plain Python, no pictures, easy to test.
 
-Each camera has its own alarm line, learned from what it usually scores while its road is clear.
-An alert needs several high pictures in a row and ends only after several low ones (hysteresis).
+Two levels: "some water" is shown quietly, "water" is an alert for a person to look at.
+Each camera has its own lines, learned from what it usually scores while its road is clear.
+A level needs several high pictures in a row and ends only after several low ones (hysteresis).
 """
 
 from collections import deque
 from dataclasses import dataclass, field
 
-BASE_CUT = 0.074  # from the Phase 2 tuning cameras: no camera is ever more sensitive than this
-MAX_CUT = 0.30  # and none may talk itself into ignoring a flood
+SOME = (0.074, 0.30)  # lowest and highest line for "some water". 0.074 is the Phase 2 cut
+ALERT = (0.20, 0.50)  # the same for an alert, chosen on the TIMESTAMP recording (DECISIONS 47)
 MARGIN = 0.03  # above the camera's usual high score
 
 
 @dataclass
 class Rules:
-    up: int = 3  # high pictures in a row before an alert
+    up: int = 3  # high pictures in a row before a level starts
     down: int = 5  # low pictures in a row before it ends
-    low: float = 0.5  # "low" is under this share of the alarm line
+    low: float = 0.5  # "low" is under this share of the line
     usual: int = 200  # clear scores remembered
     need: int = 20  # clear scores before the camera's own line is used
+    some: tuple = SOME
+    alert: tuple = ALERT
+
+
+@dataclass
+class Level:
+    rules: Rules
+    limits: tuple
+    high_run: int = 0
+    low_run: int = 0
+    on: bool = False
+
+    def line(self, clear) -> float:
+        if len(clear) < self.rules.need:
+            return self.limits[0]
+        s = sorted(clear)
+        return min(self.limits[1], max(self.limits[0], s[int(0.95 * (len(s) - 1))] + MARGIN))
+
+    def see(self, score: float, line: float) -> None:
+        if score >= line:
+            self.high_run, self.low_run = self.high_run + 1, 0
+        else:
+            self.high_run = 0
+            self.low_run = self.low_run + 1 if score < line * self.rules.low else 0
+        if self.high_run >= self.rules.up:
+            self.on = True
+        elif self.low_run >= self.rules.down:
+            self.on = False
 
 
 @dataclass
 class Camera:
     rules: Rules = field(default_factory=Rules)
-    clear: deque = None
-    high_run: int = 0
-    low_run: int = 0
-    alert: bool = False
 
     def __post_init__(self):
-        self.clear = self.clear or deque(maxlen=self.rules.usual)
+        self.clear: deque = deque(maxlen=self.rules.usual)
+        self.some, self.alert = Level(self.rules, self.rules.some), Level(self.rules, self.rules.alert)
 
     @property
     def cut(self) -> float:
-        """The camera's own line: a little above the 95th percentile of its clear scores."""
-        if len(self.clear) < self.rules.need:
-            return BASE_CUT
-        s = sorted(self.clear)
-        return min(MAX_CUT, max(BASE_CUT, s[int(0.95 * (len(s) - 1))] + MARGIN))
+        return self.alert.line(self.clear)
+
+    def state(self) -> str:
+        return "water" if self.alert.on else "some water" if self.some.on else "clear"
 
     def see(self, score: float | None, trusted_clear: bool = False) -> str:
-        """Take the next picture's score, None when the road cannot be seen. Returns clear, water or not sure.
+        """Take the next score, None when the road cannot be seen. Returns clear, some water, water or not sure.
 
-        trusted_clear: something other than the camera says the road is clear (no rain, crossing listed as open).
+        trusted_clear: something other than the camera says the road is clear (no rain, crossing not closed).
         Only then does the score teach the camera what clear looks like, so a slow flood cannot become normal.
         """
         if score is None:  # keeps an alert open, but never starts or ends one
-            return "water" if self.alert else "not sure"
-        if score >= self.cut:
-            self.high_run, self.low_run = self.high_run + 1, 0
-        else:
-            self.high_run = 0
-            self.low_run = self.low_run + 1 if score < self.cut * self.rules.low else 0
-        if not self.alert and self.high_run >= self.rules.up:
-            self.alert = True
-        elif self.alert and self.low_run >= self.rules.down:
-            self.alert = False
-        if trusted_clear and not self.alert:
+            return "water" if self.alert.on else "not sure"
+        self.some.see(score, self.some.line(self.clear))
+        self.alert.see(score, self.alert.line(self.clear))
+        if trusted_clear and not self.alert.on:
             self.clear.append(score)
-        return "water" if self.alert else "clear"
+        return self.state()

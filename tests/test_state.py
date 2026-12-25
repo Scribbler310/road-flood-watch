@@ -1,4 +1,4 @@
-from flood.live.state import BASE_CUT, MAX_CUT, Camera
+from flood.live.state import ALERT, SOME, Camera
 
 
 def run(cam, scores, trusted=False):
@@ -14,10 +14,14 @@ def test_three_in_a_row_start_and_five_low_end():
     assert out == ["clear", "clear"] + ["water"] * 5 + ["clear"]
 
 
+def test_a_puddle_is_shown_but_is_not_an_alert():
+    assert run(Camera(), [0.12] * 5) == ["clear"] * 2 + ["some water"] * 3
+
+
 def test_middling_scores_keep_an_alert_open():
     cam = Camera()
     run(cam, [0.5] * 3)
-    assert run(cam, [BASE_CUT * 0.7] * 20) == ["water"] * 20
+    assert run(cam, [ALERT[0] * 0.7] * 20) == ["water"] * 20
 
 
 def test_unseen_road_is_not_sure_and_never_ends_an_alert():
@@ -28,15 +32,15 @@ def test_unseen_road_is_not_sure_and_never_ends_an_alert():
 
 
 def test_camera_learns_its_own_line_only_from_trusted_pictures():
-    foggy = [0.06] * 40
     a, b = Camera(), Camera()
-    run(a, foggy, trusted=True)
-    run(b, foggy, trusted=False)
-    assert a.cut > BASE_CUT and b.cut == BASE_CUT
+    run(a, [0.19] * 40, trusted=True)
+    run(b, [0.19] * 40, trusted=False)
+    assert a.cut > ALERT[0] and b.cut == ALERT[0]
 
 
-def test_line_has_a_ceiling_and_never_drops_below_base():
+def test_lines_have_a_ceiling_and_a_floor():
     high, low = Camera(), Camera()
     high.clear.extend([0.6] * 50)
     low.clear.extend([0.0] * 50)
-    assert high.cut == MAX_CUT and low.cut == BASE_CUT
+    assert high.cut == ALERT[1] and low.cut == ALERT[0]
+    assert high.some.line(high.clear) == SOME[1] and low.some.line(low.clear) == SOME[0]

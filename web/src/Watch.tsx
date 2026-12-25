@@ -4,8 +4,8 @@ import { Live } from './Picture'
 
 export const silent = (c: Camera) => Date.now() - +new Date(c.updated) > 12 * 60e3
 export const kind = (c: Camera) =>
-  silent(c) || ['stopped', 'no picture', 'starting'].includes(c.state) ? 'off' : c.state === 'water' ? 'water' : c.state === 'clear' ? 'clear' : 'unsure'
-const WORDS = { water: 'Water on the road', clear: 'Road clear', unsure: 'Not sure', off: 'Not watching' }
+  silent(c) || ['stopped', 'no picture', 'starting'].includes(c.state) ? 'off' : c.state === 'water' ? 'water' : c.state === 'some water' ? 'some' : c.state === 'clear' ? 'clear' : 'unsure'
+const WORDS = { water: 'Water on the road', some: 'Some water, below the alert line', clear: 'Road clear', unsure: 'Not sure', off: 'Not watching' }
 const status = (c: Camera) => {
   const k = kind(c)
   return WORDS[k] + (k === 'unsure' && c.note ? `: ${c.note}` : k === 'off' && c.state === 'no picture' && !silent(c) ? ': no new picture' : '')
@@ -60,7 +60,7 @@ export function Watch({ cameras, error, alerts, reload, chosen, choose }: {
     )
   }
   const need = alerts.filter(a => !a.ended || !a.verdict)
-  const order = { water: 0, unsure: 1, clear: 2, off: 3 }
+  const order = { water: 0, some: 1, unsure: 2, clear: 3, off: 4 }
   return (
     <section>
       <h2>Needs a look</h2>

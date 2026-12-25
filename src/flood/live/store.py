@@ -40,6 +40,11 @@ class Store:
         with psycopg.connect(self.url, connect_timeout=5) as db:
             db.execute(SCHEMA)
             db.execute("UPDATE camera SET state = 'stopped'")
+            # An alert left open by a stop ends at that camera's last picture. If water is still there, a new one starts.
+            db.execute(
+                "UPDATE alert SET ended = COALESCE((SELECT max(time) FROM reading r"
+                " WHERE r.camera_id = alert.camera_id), started) WHERE ended IS NULL"
+            )
             for c in cams:
                 db.execute(
                     "INSERT INTO camera (id, name, lat, lon, crossing_id, road) VALUES (%s, %s, %s, %s, %s, %s)"
