@@ -113,4 +113,15 @@ python scripts/monitor.py         # looks at the cameras, needs the weights
 
 **Stack:** PyTorch on ROCm, DINOv2, FastAPI, PostgreSQL, React, Leaflet, Docker Compose, GitHub Actions.
 
-**Data:** TinyCamML (CC BY 4.0), Urban Flood Image Dataset (CC BY 4.0), Roadway Flooding (CC BY 4.0), Caltrans and U.S. Geological Survey. No dataset pictures are in this repository except from the Geological Survey. Code: MIT.
+## Credits and licences
+
+| Source | Used for | Licence |
+|---|---|---|
+| Wang, Y. (2024). [Urban Flood Image Dataset](http://www.hydroshare.org/resource/24866122a6ee456c8f7c80aa87a9abcb), HydroShare. Its Deepflood and Sazara parts, and WebCOOS | training, and WebCOOS for testing outlines | CC BY 4.0 |
+| Sazara, C., Cetin, M., Iftekharuddin, K. (2019). [Image Dataset for Roadway Flooding](https://doi.org/10.17632/t395bwcvbw.1), Mendeley Data | training | CC BY 4.0 |
+| Goldstein, E., Farquhar, E., Anarde, K. (2025). [TinyCamML dataset](https://doi.org/10.5281/zenodo.16740295), Zenodo | testing and recordings | CC BY 4.0 |
+| [DINOv2 with registers](https://huggingface.co/facebook/dinov2-with-registers-base), Meta | the model this one is trained from | Apache 2.0 |
+| U.S. Geological Survey | river pictures, river and rain gauges | public domain |
+| Caltrans | roads without standing water, not republished | see [docs/DATA.md](docs/DATA.md) |
+
+Changes made to the training data: duplicates removed, pictures resized and cropped. No dataset pictures are in this repository except from the Geological Survey. The code is under the MIT licence. The weights are a changed version of DINOv2, trained on the first two sources.
