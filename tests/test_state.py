@@ -38,9 +38,9 @@ def test_camera_learns_its_own_line_only_from_trusted_pictures():
     assert a.cut > ALERT[0] and b.cut == ALERT[0]
 
 
-def test_lines_have_a_ceiling_and_a_floor():
+def test_alert_line_has_a_ceiling_and_a_floor_and_the_quiet_line_never_learns():
     high, low = Camera(), Camera()
     high.clear.extend([0.6] * 50)
     low.clear.extend([0.0] * 50)
     assert high.cut == ALERT[1] and low.cut == ALERT[0]
-    assert high.some.line(high.clear) == SOME[1] and low.some.line(low.clear) == SOME[0]
+    assert high.some.line(high.clear) == low.some.line(low.clear) == SOME

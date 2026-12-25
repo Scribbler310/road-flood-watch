@@ -194,3 +194,20 @@ FAILED: `/live/24.jpg` gave 502 in the first seconds. Not a fault: the picture s
 **Concepts**
 - *Hysteresis:* one line to start an alert and a lower one to end it, so a score near the line does not make it flicker.
 - *A camera's own normal:* a steady reflection or a bit of creek raises every score. Comparing with that camera's usual clear scores removes it.
+
+### Alert rules on recordings
+
+```bash
+export PYTHONPATH="src;scripts"
+.venv/Scripts/python scripts/play.py CAM_CB_03 --learn       # events against the dataset's label
+.venv/Scripts/python scripts/score_recordings.py             # against our labels, writes results/recordings.json
+.venv/Scripts/python scripts/build_replay.py TIMESTAMP 2024-08-21 2024-08-23 "Beach street, North Carolina, August 2024"
+```
+
+FAILED: the first alert rule gave 32 alerts a week outside labelled floods. Found by playing a 23-day recording, which single pictures could not show. In the ones looked at, most were real puddles. Fix: two levels (DECISIONS 47).
+
+FAILED: a "narrowest dry gap" score, meant to tell puddles from water across the road, did worse than the plain average (DECISIONS 46).
+
+FAILED: only 1 of 6 events found on CAM_CB_03. Cause, found by comparing with our own labels: the dataset calls puddles there "flooded" (DECISIONS 48).
+
+**Concept, event scoring:** a flood seen in 40 pictures is one event, not 40 successes. For a person at a screen, what counts is events found and alerts per week.

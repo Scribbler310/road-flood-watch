@@ -1,15 +1,15 @@
 """Turns one score per picture into a steady camera state. Plain Python, no pictures, easy to test.
 
 Two levels: "some water" is shown quietly, "water" is an alert for a person to look at.
-Each camera has its own lines, learned from what it usually scores while its road is clear.
+Each camera has its own alert line, learned from what it usually scores while its road is clear.
 A level needs several high pictures in a row and ends only after several low ones (hysteresis).
 """
 
 from collections import deque
 from dataclasses import dataclass, field
 
-SOME = (0.074, 0.30)  # lowest and highest line for "some water". 0.074 is the Phase 2 cut
-ALERT = (0.20, 0.50)  # the same for an alert, chosen on the TIMESTAMP recording (DECISIONS 47)
+SOME = 0.074  # line for "some water", the Phase 2 cut. Fixed: this level is the safety net, so it never learns
+ALERT = (0.20, 0.50)  # lowest and highest line for an alert, chosen on the TIMESTAMP recording (DECISIONS 47)
 MARGIN = 0.03  # above the camera's usual high score
 
 
@@ -20,7 +20,7 @@ class Rules:
     low: float = 0.5  # "low" is under this share of the line
     usual: int = 200  # clear scores remembered
     need: int = 20  # clear scores before the camera's own line is used
-    some: tuple = SOME
+    some: tuple = (SOME, SOME)
     alert: tuple = ALERT
 
 

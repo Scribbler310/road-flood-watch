@@ -7,12 +7,13 @@ from collections import deque
 import numpy as np
 
 from flood.live import look
-from flood.live.state import SOME, Camera
+from flood.live.state import Camera
 from flood.tinycam import sun_elevation
 from flood.views import outlines
 
 DRY_MM = 1.0  # less rain than this in 6 hours counts as no recent rain
 REFERENCE_AFTER = 5  # trusted clear pictures in a row before one becomes the clear picture
+REFERENCE_MAX = 0.30  # more water than this in view is never accepted as the clear picture
 MOVED_AFTER = 3
 
 
@@ -55,7 +56,7 @@ class Watch:
         state = self.state.see(score, trusted_clear=clear_outside)
         if score is not None:
             self.sharp[night].append(look.sharpness(gray))
-            if clear_outside and state != "water" and score < SOME[1]:
+            if clear_outside and state != "water" and score < REFERENCE_MAX:
                 self.trusted += 1
             else:
                 self.trusted = 0
