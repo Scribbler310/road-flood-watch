@@ -6,6 +6,8 @@
 
 Watches road cameras a city already has and puts the few that show water on the road in front of an operator. It runs on one consumer graphics card. It was tried live on 20 road cameras at creek crossings in Austin, Texas, every three minutes, and is paused while permission is asked for.
 
+**[Try the water finder on a picture](https://huggingface.co/spaces/Scribbler310/road-flood-watch)**, on Hugging Face. No sign-in needed.
+
 ![Water found by the model on three river pictures](docs/img/water_found.jpg)
 *Water found by the model, in blue. Pictures: U.S. Geological Survey, public domain.*
 

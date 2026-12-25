@@ -313,12 +313,12 @@ FAILED: the first version left out the flooded picture in the opening, because t
 
 ## Try-the-model page (2026-12-25)
 
-**What and why:** a page where anyone can add a road picture and see the water marked, without a camera or a graphics card. Built and tested locally. Not published yet.
+**What and why:** a page where anyone can add a road picture and see the water marked, without a camera or a graphics card. Public since 2026-12-25: https://huggingface.co/spaces/Scribbler310/road-flood-watch
 
 ```bash
 .venv/Scripts/python -m venv space/.venv
 space/.venv/Scripts/python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
-space/.venv/Scripts/python -m pip install -r space/requirements.txt gradio==6.34.0
+space/.venv/Scripts/python -m pip install -r space/requirements.txt gradio==6.34.0 spaces
 .venv/Scripts/python scripts/make_space.py            # collects the files in runs/space, publishes nothing
 cd runs/space && ../../space/.venv/Scripts/python app.py   # http://127.0.0.1:7860
 ```
@@ -327,4 +327,6 @@ cd runs/space && ../../space/.venv/Scripts/python app.py   # http://127.0.0.1:78
 
 FAILED: the first processor timing ran past its 100 second limit. The model used 16-bit numbers there, which this processor handles slowly. Fixed by using 16 bits on a graphics card only.
 
-**Not tested:** ZeroGPU itself, which only exists on Hugging Face.
+FAILED: the first build on Hugging Face stopped with "Cannot install spaces==0.52.1 and spaces==0.53.0". Found in the build log. The platform installs its own version of `spaces`, so it was taken out of `requirements.txt`.
+
+**On ZeroGPU:** uploaded as private first. The four samples gave the same answers as locally (less than 1%, 33%, 83% and 16%), 3.1 s for the first and 1.0 to 1.2 s for the others. Then it was made public.
