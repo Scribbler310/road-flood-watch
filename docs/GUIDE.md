@@ -78,3 +78,5 @@ FAILED: the first Caltrans trial saved 16 "Temporarily Unavailable" cards as if 
 **Verify:** `sha256sum labels/eval_v1.csv` matches the value in EVAL_V1.md.
 
 **Result:** labelling stopped at 207 of 300. Output matched on 20 of 20 repeats. Water on the road: 18 locked and 23 tuning pictures. By the stricter rule, many pictures the dataset calls flooded count as road clear, because a car can pass.
+
+FAILED: the 20 repeats suggested steady labels, but 14 of 87 pairs taken within 30 minutes on the locked camera had different outputs. Found by comparing neighbours in time before freezing eval_v2. Fix: DECISIONS 21.

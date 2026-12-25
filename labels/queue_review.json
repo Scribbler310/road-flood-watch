@@ -1,0 +1,308 @@
+[
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20210804011222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-08-04T01:12:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20210804011822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-08-04T01:18:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20210822032422.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-08-22T03:24:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20210822033022.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-08-22T03:30:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211011161822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-10-11T16:18:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211011163022.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-10-11T16:30:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211011164222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-10-11T16:42:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211011171222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-10-11T17:12:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211105124222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-11-05T12:42:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211106151822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-11-06T15:18:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211106153022.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-11-06T15:30:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211109162422.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-11-09T16:24:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211109170022.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-11-09T17:00:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211109171821.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-11-09T17:18:21+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211109173622.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-11-09T17:36:22+00:00",
+"night": "0",
+"published": "not_flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211208151222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-12-08T15:12:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211208152422.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-12-08T15:24:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20211208154222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2021-12-08T15:42:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220116221822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-01-16T22:18:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220116223022.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-01-16T22:30:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220116224221.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-01-16T22:42:21+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220516001822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-16T00:18:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220516003022.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-16T00:30:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220516004822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-16T00:48:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220516235422.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-16T23:54:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220517001222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-17T00:12:22+00:00",
+"night": "0",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220517004222.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-17T00:42:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220518005422.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-18T00:54:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220518010622.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-18T01:06:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220518011822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-18T01:18:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220519023022.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-19T02:30:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220519024822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-19T02:48:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220519030622.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-19T03:06:22+00:00",
+"night": "1",
+"published": "flooded"
+},
+{
+"path": "data/tinycam/pictures/CAM_BF_01/CAM_BF_01_20220519031822.jpg",
+"camera": "CAM_BF_01",
+"place": "BF",
+"split": "locked",
+"time_utc": "2022-05-19T03:18:22+00:00",
+"night": "1",
+"published": "flooded"
+}
+]

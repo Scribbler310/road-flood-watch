@@ -21,3 +21,10 @@ Edge cases:
 - Between 3 and 4, ask whether a car keeping its lane would touch the water. Go by where the water is, not how deep it looks: in the lane is 4 even if it may be shallow, avoidable at the edge is 3 even if it may be deep. (Depth note added during labelling.)
 
 The page hides the dataset's own label and any model score, so they cannot sway the answer. Twenty pictures come up twice to measure how consistent the labels are.
+
+## Second look at the locked camera (2026-12-24, proposed)
+
+The locked camera shows parking bays beside a driving lane. The rules did not say which one decides between 3 and 4.
+- Water only in the parking bays, driving lane clear: 3.
+- Water reaching into the driving lane so that a car must drive through it: 4.
+- Night shine or raindrops with no water edge you can point to: 2. If the road is blocked or cannot be judged: 0.
