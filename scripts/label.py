@@ -86,5 +86,6 @@ def make_handler(queue: list[dict], out: Path):
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "labels/labels.csv")
     port = int(sys.argv[2]) if len(sys.argv) > 2 else 8765
+    queue = json.loads(Path(sys.argv[3] if len(sys.argv) > 3 else QUEUE).read_text())
     print(f"Open http://localhost:{port}  (Ctrl+C stops it, answers are already saved)", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", port), make_handler(json.loads(QUEUE.read_text()), out)).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", port), make_handler(queue, out)).serve_forever()
