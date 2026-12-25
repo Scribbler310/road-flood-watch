@@ -266,7 +266,7 @@ FAILED: a usual picture learned from many clear ones, used for both levels, lost
 
 FAILED: three training runs with invented lens dirt. None met the rule written down before scoring (DECISIONS 56).
 
-FAILED: `tiny_eval.py` reported failure when all was well. `sys.exit(False)` prints "False" and exits with 1, because Python treats only whole numbers and None as codes here. Found by checking the exit code in a clean Linux container. Fix: exit with 0 or a message, and tested both ways.
+FAILED: `tiny_eval.py` reported failure when all was well. The value given to `sys.exit` was a NumPy true/false, not a Python one. Python does not see it as a number, so it prints it and exits with 1. Found by checking the exit code in a clean Linux container. Fix: exit with 0 or a message, and tested both ways.
 
 FAILED: the tests did not start in a clean Linux container: `libGL.so.1: cannot open shared object file`. OpenCV needs it. Fix: CI installs `libgl1` and `libglib2.0-0`.
 
