@@ -21,7 +21,7 @@ def video(name: str, shots: list[dict], fps: int, crf: int, fade: bool) -> None:
         for k, (s, now) in enumerate(zip(shots, pics, strict=True)):
             for j in range(s["frames"]):
                 a = now
-                if fade and k and j < FADE:
+                if fade and k and j < FADE and s["scene"] != shots[k - 1]["scene"]:
                     t = (j + 1) / (FADE + 1)
                     a = (pics[k - 1] * (1 - t) + now * t).astype("uint8")
                 f.mux(v.encode(av.VideoFrame.from_ndarray(a, format="rgb24")))
@@ -35,7 +35,7 @@ def stamp(t: float) -> str:
 
 d = json.loads((IN / "list.json").read_text(encoding="utf8"))
 video("road-flood-watch-demo.mp4", d["demo"], d["fps"], 18, True)
-video("road-flood-watch-clip.mp4", d["clip"], d["fps"], 25, True)
+video("road-flood-watch-clip.mp4", d["clip"], d["fps"], 25, False)
 Image.open(IN / "c36.png").convert("RGB").save(OUT / "road-flood-watch-poster.jpg", quality=82)
 t, lines = 0.0, []
 for seconds, text in d["beats"]:

@@ -17,7 +17,7 @@ const OUT = 'runs/demo/frames', FPS = 30
     if (key !== last) {
       await p.evaluate(() => ready())
       await p.screenshot({ path: `${OUT}/d${demo.length}.png` })
-      demo.push({ file: `d${demo.length}.png`, frames: 0 }); last = key
+      demo.push({ file: `d${demo.length}.png`, frames: 0, scene: await p.evaluate(() => document.querySelector('.scene.on').id) }); last = key
     }
     demo.at(-1).frames++
   }
