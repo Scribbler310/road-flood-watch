@@ -24,7 +24,7 @@ Two things helped more than a bigger model.
 
 A camera in another town was locked away until everything was decided, then scored once: 37 of 38 floods, 26 of 125 false alarms. One alternative turned out to have fewer false alarms there. It was not swapped in, because choosing on the test would have turned it into practice.
 
-What is still unknown is how it does in a real Austin flood. The live log began on 25 December 2026, and nothing has flooded in view since. The service also logs the city's own closures, so when it does rain hard, there will be something to compare with.
+What is still unknown is how it does in a real Austin flood. The live log ran for part of 25 December 2026 with nothing flooded in view, and is paused until ATXfloods gives permission, because its terms do not allow automatic checks without it. If it resumes, the city's own closures are logged too, so there will be something to compare with when it rains hard.
 
 ## Two-minute demo
 
@@ -37,4 +37,4 @@ What is still unknown is how it does in a real Austin flood. The live log began 
 | 1:25 | README results table | One camera locked away, scored once. 37 of 38 floods, 26 of 125 false alarms. |
 | 1:45 | Error analysis | The weak spot is a wet lens. The fix that worked cost floods, so it was left out. |
 
-Do not record the "Austin, live" page with pictures showing: the terms for those pictures are not known.
+Do not record the "Austin, live" page with pictures showing: the terms for those pictures do not allow it without permission.

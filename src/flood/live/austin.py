@@ -1,6 +1,7 @@
 """The City of Austin's crossing cameras (ATXfloods) and nearby rain gauges (USGS).
 
-Pictures are only ever held in memory: the city's terms for them are not known yet (docs/DATA.md).
+The ATXfloods terms do not allow automatic use without written permission (docs/DATA.md). Pictures are only ever
+held in memory.
 """
 
 import datetime as dt

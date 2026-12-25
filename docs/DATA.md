@@ -3,7 +3,7 @@
 - **TxDOT** (txdot.gov/discover/live-traffic-cameras.html): "TxDOT camera footage is not recorded. Traffic cameras are for real-time monitoring only." Process in memory only.
 - **Caltrans** (dot.ca.gov/conditions-of-use): "In general, information presented on this website, unless otherwise indicated, is considered in the public domain." Camera pictures are not mentioned. Store locally, never publish.
 - **USGS NIMS**: "for the most part, is in the public domain". Credit USGS.
-- **ATXfloods**: no terms for pictures found on the site. Do not store or publish yet. A few were viewed once in Phase 0 and deleted.
+- **ATXfloods**: the site has terms, found on 2026-12-25 (see "ATXfloods terms" below). They do not allow this use without permission. Do not fetch, store or publish. A few pictures were viewed once in Phase 0 and deleted.
 - **FRED**: CC BY-NC-SA 4.0, access request needed.
 
 ## Added after the literature review (2026-12-24)
@@ -30,7 +30,16 @@
 
 TinyCamML pictures can show people and number plates. They stay in data/, which git ignores, and are never published.
 
-**ATXfloods terms:** still not confirmed. Two City of Austin addresses tried for terms returned 404. A second review says the city reserves rights not expressly granted, but gave no link.
+**ATXfloods terms (read 2026-12-25, https://www.atxfloods.com/terms, "Last Modified: 2/19/2023"):** the terms are those of Beholder Technology, LLC, and name its site beholderhq.com. The site itself is a partnership of the City of Austin, CAPCOG and nearby counties and cities. What matters here:
+
+- Prohibited: "copying, distributing, or disclosing any part of the Service in any medium, including without limitation by any automated or non- automated “scraping”".
+- Prohibited: "accessing any content on the Service through any technology or means other than those provided or authorized by the Service".
+- Content may not be copied, publicly displayed or published except as the terms allow.
+- `robots.txt` blocks nothing, but that is not permission.
+
+Our reading, which is not legal advice: the monitor's automatic checks probably were not allowed, even slowly and with no picture saved. **The monitor was paused on 2026-12-25 and stays off until there is written permission.** Readings and times already taken are kept locally and not published.
+
+Earlier notes said that no terms were found. That was wrong: the site's pages are empty until a browser runs their scripts, so plain requests showed no Terms link.
 
 ## Caltrans road pictures (from 2026-12-24)
 

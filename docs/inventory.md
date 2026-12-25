@@ -15,7 +15,9 @@ Machine: Core Ultra 7 270K Plus, 31.4 GB RAM, RX 9070 XT 15.9 GB seen by PyTorch
 | Fort Worth warning page | Refused the request (403). Left alone |
 | Houston TranStar | Page loads, no data endpoint looked for |
 
-Not done yet: picture terms for ATXfloods, NIMS request limits, a check of which models run on ROCm.
+ATXfloods terms: read on 2026-12-25, they do not allow automatic use without permission (DATA.md).
+
+Not done yet: NIMS request limits, a check of which models run on ROCm.
 
 ## Pictures of flooded roads, the main gap
 

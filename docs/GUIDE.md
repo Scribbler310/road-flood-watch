@@ -184,8 +184,10 @@ bash scripts/make-env.sh                     # random database password in .env,
 docker compose up -d --build                 # dashboard on http://localhost:8094
 export PYTHONPATH=src HF_HUB_OFFLINE=1
 .venv/Scripts/python scripts/outline.py      # draw the roads on http://localhost:8766, then Ctrl+C
-.venv/Scripts/python scripts/monitor.py      # leave it running
+.venv/Scripts/python scripts/monitor.py      # paused since 2026-12-25: needs written permission from ATXfloods
 ```
+
+FAILED: the ATXfloods terms were missed until 2026-12-25, after the monitor had started. Found when looking for a contact address with a real browser: the site has a Terms page, and it forbids automatic copying and access. Plain requests had returned an almost empty page, which was wrongly noted as "no terms found". Fixed by stopping the monitor and correcting the notes. Lesson: open a source's site in a browser and read its footer links before the first automatic request.
 
 Recordings, for testing the alert rules and for the replay page (about 3.6 GB read, several hours, safe to rerun):
 

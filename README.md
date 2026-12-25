@@ -4,7 +4,7 @@
 
 > Prototype for sorting cameras for an operator. Not for public flood warnings or automatic road closures.
 
-Watches road cameras a city already has and puts the few that show water on the road in front of an operator. It runs on one consumer graphics card and looks at 20 road cameras at creek crossings in Austin, Texas, every three minutes.
+Watches road cameras a city already has and puts the few that show water on the road in front of an operator. It runs on one consumer graphics card. It was tried live on 20 road cameras at creek crossings in Austin, Texas, every three minutes, and is paused while permission is asked for.
 
 ![Water found by the model on three river pictures](docs/img/water_found.jpg)
 *Water found by the model, in blue. Pictures: U.S. Geological Survey, public domain.*
@@ -72,7 +72,7 @@ By our own labels, the two check streets have only 4 pictures with water in the 
 
 ![Water seen against gauge height, ten rivers](docs/img/gauge.svg)
 
-**Live in Austin:** the log started on 25 December 2026. No flood has happened in view yet, so there is no live detection result.
+**Live in Austin:** the log ran for part of 25 December 2026 and is paused, because the camera site's terms do not allow automatic checks without permission ([docs/DATA.md](docs/DATA.md)). No flood happened in view, so there is no live detection result.
 
 ## What goes wrong
 
@@ -91,7 +91,7 @@ Training the model to ignore dirty lenses worked, but cost it shallow floods, so
 - **A wet or fogged lens** is the main open weakness, and it comes with rain.
 - **Night** is harder: false alarms on dry and wet roads rise from 1% to 7%.
 - **Depth is not estimated.** One picture cannot show it reliably.
-- **Austin pictures are never saved,** because the terms for them are not known. A past alert therefore has numbers but no picture.
+- **Austin needs permission.** The site's terms forbid copying its pictures and checking them automatically. None were saved, so a past alert has numbers but no picture.
 
 ## Run it
 
@@ -100,8 +100,10 @@ Needs Docker, Python 3.12 and, for the live part, a graphics card PyTorch can us
 ```bash
 bash scripts/make-env.sh          # random database password
 docker compose up -d --build      # dashboard on http://localhost:8094
-python scripts/monitor.py         # looks at the cameras, needs the weights
+python scripts/monitor.py         # looks at the cameras, needs the weights and permission, see below
 ```
+
+**Do not run `monitor.py` on the Austin cameras without written permission** from ATXfloods. The dashboard and the recorded floods work without it.
 
 | Where | What |
 |---|---|
