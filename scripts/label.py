@@ -47,9 +47,9 @@ def make_handler(queue: list[dict], out: Path):
                 return self.send(PAGE.replace("__HELP__", json.dumps(HELP)).encode(), "text/html; charset=utf-8")
             if self.path == "/state":
                 a = read(out)
-                return self.send(
-                    json.dumps({"total": len(queue), "done": len(a), "answers": a}).encode(), "application/json"
-                )
+                skip = [n for n, q in enumerate(queue) if q.get("skip")]
+                state = {"total": len(queue), "done": len(a), "answers": a, "skip": skip}
+                return self.send(json.dumps(state).encode(), "application/json")
             n = self.path.removeprefix("/pic/")
             if n.isdigit() and int(n) < len(queue):
                 with Image.open(queue[int(n)]["path"]) as im:

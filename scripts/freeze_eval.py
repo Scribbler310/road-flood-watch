@@ -18,7 +18,7 @@ def latest(rows) -> dict[int, dict]:
 
 def agreement(queue, answers) -> list[tuple[str, str]]:
     """First and second answer for each picture shown twice."""
-    first = {q["path"]: answers[n]["label"] for n, q in enumerate(queue) if not q.get("repeat")}
+    first = {q["path"]: answers[n]["label"] for n, q in enumerate(queue) if not q.get("repeat") and not q.get("skip")}
     return [(first[q["path"]], answers[n]["label"]) for n, q in enumerate(queue) if q.get("repeat")]
 
 
@@ -26,7 +26,7 @@ if __name__ == "__main__":
     queue = json.loads(Path("labels/queue.json").read_text())
     with open("labels/labels.csv", encoding="utf8", newline="") as f:
         answers = latest(csv.DictReader(f))
-    missing = [n for n in range(len(queue)) if n not in answers]
+    missing = [n for n in range(len(queue)) if n not in answers and not queue[n].get("skip")]
     if missing:
         raise SystemExit(f"{len(missing)} pictures still have no label")
     twice = agreement(queue, answers)
@@ -36,7 +36,7 @@ if __name__ == "__main__":
     )
     rows = []
     for n, q in enumerate(queue):
-        if q.get("repeat"):
+        if q.get("repeat") or q.get("skip"):
             continue
         a = answers[n]
         rows.append(

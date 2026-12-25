@@ -36,3 +36,4 @@
 ## While labelling (2026-12-24)
 
 17. **Caltrans pictures for dry and wet roads:** 60 cameras in six districts, one picture each every 40 minutes for about 16 hours, to cover day and night. Local only. They have no water masks and will be checked by eye before any is used as "no water".
+18. **Labelling stopped at 207 of 300 pictures,** because the pictures felt repetitive: they come from a handful of fixed views. The order was shuffled before labelling, so the 207 are a random part of the 300 and not an easier part. They cover 105 locked and 102 tuning pictures. The other 93 are marked `skip` in `labels/queue.json` and are not used. Cost: confidence intervals about 20% wider. The 20 repeats are still labelled, because they measure how steady the labels are. The stop was decided without looking at any answers.
