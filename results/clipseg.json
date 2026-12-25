@@ -1,0 +1,79 @@
+{
+ "model": "clipseg",
+ "eval_set": "eval_v2",
+ "commit": "b9eb18d",
+ "pixel_cut": 0.2,
+ "val": {
+  "pictures": 147,
+  "iou": 0.843893217413483,
+  "f1": 0.9153384908018181,
+  "iou_ci": [
+   0.8225234061597199,
+   0.8622591183491113
+  ]
+ },
+ "webcoos": {
+  "pictures": 35,
+  "iou": 0.3054039020202556,
+  "f1": 0.4679071382391451,
+  "iou_ci": [
+   0.26450584453334497,
+   0.3481830304573958
+  ]
+ },
+ "ms_per_picture": 29.3,
+ "tune_alone": {
+  "pictures": 96,
+  "not_sure_left_out": 6,
+  "water": 23,
+  "days": 33,
+  "cut": 0.7465821802616119,
+  "recall": 0.08695652173913043,
+  "recall_ci": [
+   0.0,
+   0.18518518518518517
+  ],
+  "false_alarm": 0.0547945205479452,
+  "false_alarm_ci": [
+   0.01282051282051282,
+   0.11475409836065574
+  ],
+  "auroc": 0.3907087552114354,
+  "auroc_ci": [
+   0.2523879960176362,
+   0.5227336903645076
+  ],
+  "recall_night": 0.0,
+  "false_alarm_night": 0.05555555555555555,
+  "false_alarm_wet": 0.2,
+  "false_alarm_puddle": 0.02857142857142857,
+  "false_alarm_dry": 0.06060606060606061
+ },
+ "tune_compared": {
+  "pictures": 96,
+  "not_sure_left_out": 6,
+  "water": 23,
+  "days": 33,
+  "cut": 0.078035619109869,
+  "recall": 0.8260869565217391,
+  "recall_ci": [
+   0.5787593984962406,
+   1.0
+  ],
+  "false_alarm": 0.0958904109589041,
+  "false_alarm_ci": [
+   0.03296703296703297,
+   0.21052631578947367
+  ],
+  "auroc": 0.8957712924359738,
+  "auroc_ci": [
+   0.7988876004947434,
+   0.9543408775064521
+  ],
+  "recall_night": 0.0,
+  "false_alarm_night": 0.0,
+  "false_alarm_wet": 0.2,
+  "false_alarm_puddle": 0.17142857142857143,
+  "false_alarm_dry": 0.0
+ }
+}

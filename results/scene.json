@@ -1,0 +1,79 @@
+{
+ "model": "scene",
+ "eval_set": "eval_v2",
+ "commit": "b9eb18d",
+ "pixel_cut": 0.15000000000000002,
+ "val": {
+  "pictures": 147,
+  "iou": 0.8181755385976881,
+  "f1": 0.8999962008384799,
+  "iou_ci": [
+   0.7792170183843556,
+   0.8523896334615808
+  ]
+ },
+ "webcoos": {
+  "pictures": 35,
+  "iou": 0.0032073067013092967,
+  "f1": 0.006394105545055059,
+  "iou_ci": [
+   1.7117433069163954e-07,
+   0.009661276426262622
+  ]
+ },
+ "ms_per_picture": 94.7,
+ "tune_alone": {
+  "pictures": 96,
+  "not_sure_left_out": 6,
+  "water": 23,
+  "days": 33,
+  "cut": 2.6698830879468005e-05,
+  "recall": 0.34782608695652173,
+  "recall_ci": [
+   0.125,
+   0.625
+  ],
+  "false_alarm": 0.0273972602739726,
+  "false_alarm_ci": [
+   0.0,
+   0.07936507936507936
+  ],
+  "auroc": 0.6223942823108993,
+  "auroc_ci": [
+   0.48744121863799283,
+   0.7754210762191392
+  ],
+  "recall_night": 0.5,
+  "false_alarm_night": 0.0,
+  "false_alarm_wet": 0.0,
+  "false_alarm_puddle": 0.05714285714285714,
+  "false_alarm_dry": 0.0
+ },
+ "tune_compared": {
+  "pictures": 96,
+  "not_sure_left_out": 6,
+  "water": 23,
+  "days": 33,
+  "cut": 2.6698830879468005e-05,
+  "recall": 0.34782608695652173,
+  "recall_ci": [
+   0.125,
+   0.625
+  ],
+  "false_alarm": 0.0273972602739726,
+  "false_alarm_ci": [
+   0.0,
+   0.07936507936507936
+  ],
+  "auroc": 0.6223942823108993,
+  "auroc_ci": [
+   0.48744121863799283,
+   0.7754210762191392
+  ],
+  "recall_night": 0.5,
+  "false_alarm_night": 0.0,
+  "false_alarm_wet": 0.0,
+  "false_alarm_puddle": 0.05714285714285714,
+  "false_alarm_dry": 0.0
+ }
+}
