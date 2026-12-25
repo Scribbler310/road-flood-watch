@@ -19,11 +19,14 @@ def view_of(camera: str, time_utc: str) -> str:
     return started[-1] if started else names[0][1]
 
 
-def road(view: str, height: int, width: int) -> np.ndarray:
-    im = Image.new("1", (width, height))
+def roads(view: str, height: int, width: int) -> list[np.ndarray]:
+    """One mask per road in the view, so a flooded side street is not averaged away by a dry main road."""
+    out = []
     for part in VIEWS[view]["road"]:
+        im = Image.new("1", (width, height))
         ImageDraw.Draw(im).polygon([(x * width, y * height) for x, y in part], fill=1)
-    return np.array(im)
+        out.append(np.array(im))
+    return out
 
 
 def clear_picture(view: str, night: str) -> str | None:

@@ -88,6 +88,7 @@ if __name__ == "__main__":
         dry = list(ex.map(load, roads))
     cache = {r["image"]: x for r, x in zip(train + val, ims, strict=True)}
     print(len(train), "train", len(val), "val", len(roads), "roads without water", flush=True)
+    # No train()/eval() switching: nothing here depends on it, and in transformers it makes a web request each time.
     net = WaterNet().to(DEV)
     for p in net.body.parameters():
         p.requires_grad = False
@@ -122,9 +123,7 @@ if __name__ == "__main__":
             plan.step()
             log.append(loss.item())
             if (step + 1) % 300 == 0 or step == 9:
-                net.eval()
                 iou = check(net, val, cache)
-                net.train()
                 print(
                     f"step {step + 1} loss {np.mean(log[-100:]):.3f} val IoU {iou:.3f} {time.time() - start:.0f} s",
                     flush=True,

@@ -1,6 +1,6 @@
 import csv
 
-from flood.views import VIEWS, clear_picture, road, view_of
+from flood.views import VIEWS, clear_picture, roads, view_of
 
 
 def test_view_changes_when_the_camera_moved():
@@ -10,7 +10,7 @@ def test_view_changes_when_the_camera_moved():
 
 
 def test_outlines_cover_part_of_the_picture():
-    assert all(0.05 < road(v, 240, 320).mean() < 0.9 for v in VIEWS)
+    assert all(0.01 < m.mean() < 0.9 for v in VIEWS for m in roads(v, 240, 320))
 
 
 def test_clear_pictures_are_not_test_pictures():

@@ -14,7 +14,7 @@ from predict import key
 
 from flood import data
 from flood.metrics import auroc, best_threshold, interval, iou_f1, overlap, share
-from flood.views import road
+from flood.views import roads
 
 
 def water_map(run: str, path: str) -> np.ndarray:
@@ -27,14 +27,16 @@ def at_size(run: str, path: str, shape) -> np.ndarray:
 
 
 def road_score(run: str, row: dict, compare: bool) -> float:
-    """Mean chance of water over the road. With compare, only what the clear picture did not already show counts."""
+    """Mean chance of water over the wettest road in view.
+
+    With compare, only what the clear picture did not already show counts.
+    """
     now = water_map(run, row["path"])
-    on = road(row["view"], *now.shape)
     if compare and row["clear"]:
         clear = water_map(run, row["clear"])
         if clear.shape == now.shape:
             now = np.clip(now - clear, 0, 1)
-    return float(now[on].mean())
+    return max(float(now[on].mean()) for on in roads(row["view"], *now.shape))
 
 
 def mask_scores(run: str, part: str, cut: float) -> dict:
