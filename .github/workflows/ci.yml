@@ -1,4 +1,4 @@
-# Lint, tests, a small quality gate on public-domain pictures, and the containers. No GPU and no live camera needed.
+# Lint, tests, a small regression check on public-domain pictures (not a measure of accuracy on roads), and the containers. No GPU and no live camera needed.
 name: CI
 
 on:

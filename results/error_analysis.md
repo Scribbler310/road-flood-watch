@@ -42,6 +42,18 @@ Puddles are not a perception mistake: the water is there. They are handled by th
 
 The locked camera had already been used once, so its columns are a before and after, not a blind test. The last model does fix most lens mistakes, but it loses floods with shallow water. Missing a flood is worse than a false alarm that a person can dismiss, so none replaced the current model.
 
+**Tested after an outside review, not adopted: "not sure" when the picture outside the road is blurred.** The idea was that a flood changes only the road, while a bad lens blurs everything. Sharpness outside the road was compared with the clear picture (`results/lens_gate.json`).
+
+| Not sure below this share of usual sharpness | Locked floods still flagged | Locked false alarms | From the lens | Tuning floods still flagged |
+|---|---|---|---|---|
+| no gate | 37 | 26 | 15 | 17 |
+| 0.5 | 37 | 23 | 12 | 17 |
+| 0.6 | 36 | 22 | 11 | 17 |
+| 0.7 | 32 | 21 | 10 | 15 |
+| 0.8 | 28 | 20 | 9 | 13 |
+
+Floods and bad lenses come with the same rain: flooded pictures are about as blurred as the false alarms (AUROC 0.55 on the locked camera, 0.43 on the tuning ones). The live service already says "not sure" below half the usual sharpness of the whole picture, so there is little left to gain. The tuning rows leave out seven pictures with no clear picture to compare with.
+
 **Fixed in the live rules.** A live camera sees many pictures, so it does not have to trust one. An alert needs three high pictures in a row above a higher line that each camera learns. What the camera usually sees at that time of day while clear is taken off first.
 
 Tagged mistakes from the recordings that are still wrong:

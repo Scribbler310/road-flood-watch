@@ -23,7 +23,7 @@ All thresholds come from the tuning cameras. "Compared" setups subtract what the
 - **Where the 26 false alarms come from,** by eye: 11 on the evenings of 15 to 18 May 2022 (lamp reflected in the camera, water in the parking bays), 8 on one morning, 8 December 2021 (fogged or wet lens, white glare), 3 on one night, 12 November 2021 (heavy rain on the lens), 4 others. The camera's view is often poor in these.
 - **The one miss** is shallow water over part of the lane, scored just under the cut (0.070 against 0.074).
 - **The choice between our models was not confirmed.** The version trained with daytime roads had fewer false alarms here (9 instead of 26) and found one flood fewer (36 instead of 37). On the tuning cameras it had missed four more. It cannot be swapped in now on the strength of this camera, because then the locked score would no longer be an honest one. It needs new pictures to settle.
-- **The vision-language check did not help.** It removed 20 false alarms but also 16 real floods.
+- **The vision-language check did not help.** It removed 20 false alarms but also 16 real floods. This is gemma4:12b with one prompt and the current picture alone, not vision-language models in general.
 - **Models not trained by us did not work** with thresholds carried over from other cameras.
 
 ## Limits

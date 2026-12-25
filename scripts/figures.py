@@ -1,4 +1,4 @@
-"""The two README pictures: water found on public-domain river pictures, and water seen against gauge height."""
+"""The README pictures: water found on river pictures, three hard views, and water against gauge height."""
 
 import json
 import re
@@ -14,10 +14,19 @@ BLUE, INK, MUTED, GRID = "#2a78d6", "#1a1a19", "#6b6a64", "#e4e3dd"
 W, H, GAP = 196, 150, 24
 
 
-def outlines_picture() -> None:
+FOUND = [f"tests/frames/{n}.jpg" for n in ("french_broad", "manasquan", "skagit")]
+# A fogged lens, a barge in the way, and plants in front of the river. Not in git (scripts/fetch_hivis.py).
+HARD = [
+    "data/hivis/IL_Illinois_River_at_Florence/2026-10-16.jpg",
+    "data/hivis/NE_Missouri_River_at_Decatur/2026-10-24.jpg",
+    "data/hivis/IN_St_Marys_River_near_Fort_Wayne/2026-09-02.jpg",
+]
+
+
+def outlines_picture(paths: list[str], out: str) -> None:
     model, tiles = Trained("runs/masks_only/weights.pt"), []
-    for name in ("french_broad", "manasquan", "skagit"):
-        im = load(f"tests/frames/{name}.jpg")
+    for path in paths:
+        im = load(path)
         w = resize(model(im), im.height, im.width)[..., None]
         a = np.asarray(im, "float32")
         tiles.append(Image.fromarray((a * (1 - 0.55 * w) + np.array([30, 110, 235]) * 0.55 * w).astype("uint8")))
@@ -26,7 +35,7 @@ def outlines_picture() -> None:
     sheet = Image.new("RGB", (480 * 3 + 20, h), "white")
     for k, t in enumerate(tiles):
         sheet.paste(t.crop((0, 0, 480, h)), (490 * k, 0))
-    sheet.save(OUT / "water_found.jpg", quality=85)
+    sheet.save(OUT / out, quality=85)
 
 
 def gauge_plot() -> None:
@@ -62,5 +71,6 @@ def gauge_plot() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    outlines_picture()
+    outlines_picture(FOUND, "water_found.jpg")
+    outlines_picture(HARD, "hard_views.jpg")
     gauge_plot()

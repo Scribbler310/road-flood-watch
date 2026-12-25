@@ -2,12 +2,14 @@
 
 [![CI](https://github.com/Scribbler310/road-flood-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/Scribbler310/road-flood-watch/actions/workflows/ci.yml)
 
+> Prototype for sorting cameras for an operator. Not for public flood warnings or automatic road closures.
+
 Watches road cameras a city already has and puts the few that show water on the road in front of an operator. It runs on one consumer graphics card and looks at 20 road cameras at creek crossings in Austin, Texas, every three minutes.
 
 ![Water found by the model on three river pictures](docs/img/water_found.jpg)
 *Water found by the model, in blue. Pictures: U.S. Geological Survey, public domain.*
 
-**Why a camera?** For one road known to flood, a water level sensor is cheaper and works better at night. But many cities already have cameras up, and nobody can watch them all. This sorts them. A person still decides on closures, and nothing here is a public warning.
+**Why a camera?** For one road known to flood, a water level sensor is cheaper and works better at night. But many cities already have cameras up, and nobody can watch them all. This sorts them. A person still decides on closures.
 
 **Why roads and not rivers?** River gauges already measure rivers well. Whether a particular road is under water is often known only when someone drives there.
 
@@ -33,7 +35,7 @@ flowchart LR
 
 1. A water finder marks water in the whole picture, about 21 ms each. It was trained on public flood photos with outlines.
 2. The score is the mean chance of water inside a road outline drawn once per camera, minus what that camera shows when its road is clear.
-3. Each camera learns its own alert line, but only while rain gauges and the city's crossing list say the road is clear, so a slow flood cannot become normal.
+3. Each camera learns its own alert line, but only while rain gauges and the city's crossing list say the road is clear, which lowers the risk of a slow flood being learned as normal. It can still happen if the gauges miss local rain and the city has not listed the crossing yet.
 4. Two levels: "some water" is shown quietly, and an alert asks for a look. A dark, blurred or moved camera says "not sure", not "clear".
 
 ## Results
@@ -52,7 +54,7 @@ flowchart LR
 | CLIPSeg, not trained here | 4/38, 11% [3 to 22] | 31/125, 25% [12 to 39] | 19% | 0.31 | 29 |
 | Grounding DINO and SAM 2.1, not trained here | 0/38 | 0/125 | 0% | 0.33 | 448 |
 
-The setup was chosen on other cameras and written down before the locked one was scored. A row that looks better afterwards was not swapped in. IoU is on 35 pictures from one road camera on one day; on public photos like the training ones the chosen model scores 0.91.
+The setup was chosen on other cameras and written down before the locked one was scored. A row that looks better afterwards was not swapped in. IoU is on 35 pictures from one road camera on one day; on public photos like the training ones the chosen model scores 0.91. There it marks too little and not too much: 82% of what it marks is water, but it marks only 33% of the water outlined. The gemma4 rows are one model with one prompt, shown one picture at a time, and do not speak for vision-language models in general.
 
 **On roads with no standing water,** 53 Caltrans cameras the model never saw: false alarms on 5 of 477 pictures by day (1% [0 to 3]) and 18 of 245 from dusk on (7% [2 to 14]).
 
@@ -74,13 +76,18 @@ By our own labels, the two check streets have only 4 pictures with water in the 
 
 ## What goes wrong
 
-112 mistakes were looked at and tagged ([error analysis](results/error_analysis.md)). The largest groups were dry, pale ground (24), puddles a car can pass (23) and a fogged or wet lens (22). Judged one picture at a time, 41 tagged pictures from the recordings were false alarms. Under the live rules, 4 still are. Training the model to ignore dirty lenses worked, but cost it shallow floods, so it was not used.
+112 mistakes were looked at and tagged ([error analysis](results/error_analysis.md)). The largest groups were dry, pale ground (24), puddles a car can pass (23) and a fogged or wet lens (22). Judged one picture at a time, 41 tagged pictures from the recordings were false alarms. Under the live rules, 4 still are.
+
+![Three river views that are hard for the model](docs/img/hard_views.jpg)
+*Water marked by the model, in blue. Left: through a fogged lens it marks water where nothing can be made out. Middle: a barge covers the river, so less water is seen at the same level. Right: plants hide the river, and part of the water in the gap is missed. Pictures: U.S. Geological Survey, public domain. Road pictures are not shown, because they can include people and number plates.*
+
+Training the model to ignore dirty lenses worked, but cost it shallow floods, so it was not used.
 
 ## Limits
 
 - **No real flood seen live yet,** and few in the recordings.
 - **One locked camera in one town.** The interval covers its days, not other places.
-- **One person made the labels.**
+- **One person made the labels.** 20 repeated pictures got the same answer 20 times, but that flatters: of 87 pairs taken within 30 minutes on the locked camera, 14 first disagreed. After a clearer rule and a second look, 6 still do. No second person has labelled them.
 - **A wet or fogged lens** is the main open weakness, and it comes with rain.
 - **Night** is harder: false alarms on dry and wet roads rise from 1% to 7%.
 - **Depth is not estimated.** One picture cannot show it reliably.
@@ -106,4 +113,4 @@ python scripts/monitor.py         # looks at the cameras, needs the weights
 
 **Stack:** PyTorch on ROCm, DINOv2, FastAPI, PostgreSQL, React, Leaflet, Docker Compose, GitHub Actions.
 
-**Data:** TinyCamML (CC BY 4.0), Urban Flood Image Dataset (CC BY 4.0), Roadway Flooding (CC BY 4.0), Caltrans and U.S. Geological Survey. No dataset pictures are in this repository except five from the Geological Survey. Code: MIT.
+**Data:** TinyCamML (CC BY 4.0), Urban Flood Image Dataset (CC BY 4.0), Roadway Flooding (CC BY 4.0), Caltrans and U.S. Geological Survey. No dataset pictures are in this repository except from the Geological Survey. Code: MIT.

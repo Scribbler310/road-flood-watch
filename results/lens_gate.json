@@ -1,0 +1,122 @@
+{
+ "commit": "157d578",
+ "model": "masks_only",
+ "cut": 0.0739,
+ "tune": {
+  "pictures": 89,
+  "water": 18,
+  "auroc_flood_blurrier_than_false_alarm": 0.4264705882352941,
+  "gates": [
+   {
+    "sharpness_left_under": 0,
+    "floods_alerted": 17,
+    "false_alarms": 4,
+    "lens_false_alarms": 0,
+    "clear_pictures_not_sure": 0
+   },
+   {
+    "sharpness_left_under": 0.4,
+    "floods_alerted": 17,
+    "false_alarms": 4,
+    "lens_false_alarms": 0,
+    "clear_pictures_not_sure": 0
+   },
+   {
+    "sharpness_left_under": 0.5,
+    "floods_alerted": 17,
+    "false_alarms": 4,
+    "lens_false_alarms": 0,
+    "clear_pictures_not_sure": 0
+   },
+   {
+    "sharpness_left_under": 0.6,
+    "floods_alerted": 17,
+    "false_alarms": 4,
+    "lens_false_alarms": 0,
+    "clear_pictures_not_sure": 3
+   },
+   {
+    "sharpness_left_under": 0.7,
+    "floods_alerted": 15,
+    "false_alarms": 4,
+    "lens_false_alarms": 0,
+    "clear_pictures_not_sure": 4
+   },
+   {
+    "sharpness_left_under": 0.8,
+    "floods_alerted": 13,
+    "false_alarms": 3,
+    "lens_false_alarms": 0,
+    "clear_pictures_not_sure": 14
+   },
+   {
+    "sharpness_left_under": 0.9,
+    "floods_alerted": 11,
+    "false_alarms": 1,
+    "lens_false_alarms": 0,
+    "clear_pictures_not_sure": 24
+   }
+  ]
+ },
+ "locked": {
+  "pictures": 163,
+  "water": 38,
+  "auroc_flood_blurrier_than_false_alarm": 0.5478170478170478,
+  "gates": [
+   {
+    "sharpness_left_under": 0,
+    "floods_alerted": 37,
+    "false_alarms": 26,
+    "lens_false_alarms": 15,
+    "clear_pictures_not_sure": 0
+   },
+   {
+    "sharpness_left_under": 0.4,
+    "floods_alerted": 37,
+    "false_alarms": 26,
+    "lens_false_alarms": 15,
+    "clear_pictures_not_sure": 0
+   },
+   {
+    "sharpness_left_under": 0.5,
+    "floods_alerted": 37,
+    "false_alarms": 23,
+    "lens_false_alarms": 12,
+    "clear_pictures_not_sure": 0
+   },
+   {
+    "sharpness_left_under": 0.6,
+    "floods_alerted": 36,
+    "false_alarms": 22,
+    "lens_false_alarms": 11,
+    "clear_pictures_not_sure": 0
+   },
+   {
+    "sharpness_left_under": 0.7,
+    "floods_alerted": 32,
+    "false_alarms": 21,
+    "lens_false_alarms": 10,
+    "clear_pictures_not_sure": 5
+   },
+   {
+    "sharpness_left_under": 0.8,
+    "floods_alerted": 28,
+    "false_alarms": 20,
+    "lens_false_alarms": 9,
+    "clear_pictures_not_sure": 18
+   },
+   {
+    "sharpness_left_under": 0.9,
+    "floods_alerted": 18,
+    "false_alarms": 16,
+    "lens_false_alarms": 6,
+    "clear_pictures_not_sure": 39
+   }
+  ]
+ },
+ "webcoos_outline": {
+  "pixel_cut": 0.5,
+  "marked_water_that_is_water": 0.8233268918854723,
+  "water_that_was_marked": 0.32522074872572876
+ }
+}
