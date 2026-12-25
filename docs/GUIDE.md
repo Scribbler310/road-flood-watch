@@ -330,3 +330,7 @@ FAILED: the first processor timing ran past its 100 second limit. The model used
 FAILED: the first build on Hugging Face stopped with "Cannot install spaces==0.52.1 and spaces==0.53.0". Found in the build log. The platform installs its own version of `spaces`, so it was taken out of `requirements.txt`.
 
 **On ZeroGPU:** uploaded as private first. The four samples gave the same answers as locally (less than 1%, 33%, 83% and 16%), 3.1 s for the first and 1.0 to 1.2 s for the others. Then it was made public.
+
+FAILED: after the page was public, samples showed "You have exceeded your ZeroGPU runs limit". Found when testing it from the website. A visitor without an account gets only a few runs on the free card: it stopped after about four, although the documentation speaks of 2 minutes a day. Fixed by running the model on the page's own processor when the card refuses. The first version of the fix caught the wrong error type (`gr.Error`, while the library raises its own `ZeroGPUException`), which showed when reading the library's code, before upload.
+
+**Checked with the limit used up:** 8 of 8 answers came from the processor, by the server log. The six timed ones took 1.2 to 2.4 s. The 10:08 sample reads 31% there and 33% on the card, because 6% of that picture is close to the cut.

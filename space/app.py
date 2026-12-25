@@ -26,11 +26,20 @@ CSS = """
 """
 
 model = Trained(HERE / "water.pt")
+spare = Trained(HERE / "water.pt", "cpu")  # for when the shared graphics card is busy or a visitor has used it up
 
 
-@spaces.GPU(duration=15)
-def water(im: Image.Image) -> np.ndarray:
+@spaces.GPU(duration=5)
+def on_card(im: Image.Image) -> np.ndarray:
     return model(im)
+
+
+def water(im: Image.Image) -> np.ndarray:
+    try:
+        return on_card(im)
+    except Exception as e:  # no card free, or the few runs a visitor without an account gets are used up
+        print("graphics card not available, using the processor:", type(e).__name__, e)
+        return spare(im)
 
 
 def find(im: Image.Image | None):

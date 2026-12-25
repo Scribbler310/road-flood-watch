@@ -134,15 +134,16 @@ def tensor(im: Image.Image, side=644) -> torch.Tensor:
 
 
 class Trained:
-    def __init__(self, weights: str):
+    def __init__(self, weights: str, dev: str = ""):
+        self.dev = dev or DEV
         self.net = WaterNet(pretrained=False)
         self.net.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-        self.net.to(DEV).eval()
+        self.net.to(self.dev).eval()
 
     @torch.inference_mode()
     def __call__(self, im):
-        with torch.autocast(DEV, torch.bfloat16, enabled=DEV == "cuda"):
-            y = self.net(tensor(im)[None].to(DEV))  # 16 bits is slower on a CPU
+        with torch.autocast(self.dev, torch.bfloat16, enabled=self.dev == "cuda"):
+            y = self.net(tensor(im)[None].to(self.dev))  # 16 bits is slower on a CPU
         return y[0].float().sigmoid().cpu().numpy()
 
 
