@@ -56,3 +56,17 @@
 32. **Caltrans roads are left out of training.** Two tries on the tuning cameras (23 floods, 73 clear). One third of each batch, daytime: 18 floods found, 3 false alarms. 15% with night and rain: 18 found, 1 false alarm. Without them: 22 found, 6 false alarms. The floods lost are mostly shallow water over part of a lane, which looks much like a wet road. A miss costs more than a false alarm here, so more misses are not worth it.
 33. **Final setup, fixed before the locked camera is scored:** `masks_only`, compared with the clear picture, cut 0.0739, no second check. This has the best recall minus false alarm rate, the rule set at the start. Every other row in the table is there for comparison and cannot replace it afterwards. Of the six vision-language setups only gemma4:12b shown the picture alone is scored on the locked camera: it found the most floods on tuning, with the fewest false alarms among those.
 34. **Locked camera scored once, 2026-12-24:** 37 of 38 floods, 26 of 125 false alarms (RESULTS.md). The setup is not changed because of it. CAM_BF_01 is now used up as a blind test: any later change needs new pictures for a fair score.
+
+## Phase 3 choices (from 2026-12-24)
+
+35. **The threshold problem was mostly one camera.** On 53 Caltrans cameras the model never trained on, with road outlines found by a scene model, the Phase 2 cut gave 1% false alarms by day (477 pictures) and 7% from dusk on (245). Caltrans pictures have no water on the road, so this says nothing about finding floods.
+36. **Each camera learns its own alarm line:** 0.03 above the 95th percentile of its clear scores, never under the Phase 2 cut (0.074) and never over 0.30. It learns only while the crossing is not listed as closed and nearby gauges show under 1 mm of rain in 6 hours, so a slow flood cannot become normal. If rain data is missing, nothing is learned.
+37. **Alerts need three high pictures in a row** (about 9 minutes) and end after five low ones, under half the line. The numbers are a starting point, to be checked on recordings.
+38. **"Not sure" rules:** more than 40% of the road nearly black, under half the camera's usual sharpness, or the view shifted by more than 4% of its width three times in a row.
+39. **Road outlines in Austin are drawn by the user** on a local page, from a scene model's suggestion. Phase 0 counted 17 road views but did not note which, and Austin pictures may not be saved to look again.
+40. **The clear picture rule from decision 10 is slightly looser:** a picture may show up to the 0.30 ceiling, because some views always contain a bit of creek. A flooded road at start-up scores higher and is refused (tested).
+41. **Closures:** ATXfloods only. USGS RTFI is left out, since only 2 of these cameras are within 1 km of one of its road points. TxDOT and live Caltrans polling are left out to keep to one city with a closure record.
+42. **Operator verdict:** each alert can be marked "there is water" or "false alarm". Without saved pictures this is the only later record of which it was.
+43. **Copied from highway-monitor** (own MIT code): `deploy/Dockerfile.web`, `web/tsconfig.json`, web package versions, `useJson` in `web/src/api.ts`, parts of `Map.tsx`, and the waiting-rows idea in `store.py`.
+44. **CAM_BF_01 is now a development camera** (decision 34), so recordings from it may be used to set the alert rules.
+45. **Replay uses TinyCamML recordings, not USGS river cameras.** They show real road floods every 6 minutes for days, under CC BY 4.0.

@@ -1,0 +1,37 @@
+name: road-flood-watch
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: flood
+      POSTGRES_DB: flood
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run scripts/make-env.sh first}
+    volumes: ["db:/var/lib/postgresql"]
+    ports: ["127.0.0.1:5441:5432"] # the monitor runs on Windows for the graphics card and connects here
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flood -d flood"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 512m
+  api:
+    build: { context: ., dockerfile: deploy/Dockerfile.api }
+    environment:
+      DATABASE_URL: postgresql://flood:${DB_PASSWORD}@db:5432/flood
+      REPLAY_DIR: /replay
+    volumes: ["./data/replay:/replay:ro"]
+    depends_on: { db: { condition: service_healthy } }
+    read_only: true
+    cap_drop: [ALL]
+    restart: unless-stopped
+    mem_limit: 256m
+  web:
+    build: { context: ., dockerfile: deploy/Dockerfile.web }
+    ports: ["127.0.0.1:8094:8080"]
+    volumes: ["./data/stream:/usr/share/nginx/replay:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"] # live pictures come from the monitor on Windows
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+    mem_limit: 128m
+volumes:
+  db:

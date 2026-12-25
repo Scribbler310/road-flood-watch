@@ -157,3 +157,40 @@ Results and limits: RESULTS.md. Choices: DECISIONS 29 to 34.
 **Concept, locked test:** the setup is written down and committed first, then scored once. If another row looks better afterwards, switching to it would turn the test into more tuning.
 
 **Concept, threshold shift:** a model can rank pictures well on a new camera (high AUROC) while a fixed cut gives too many alarms, because each camera has its own usual score.
+
+## Phase 3: live service (from 2026-12-24)
+
+**What and why:** look at Austin's crossing cameras every 3 minutes, keep a steady state per camera, and show the few that need a look. The model and monitor run on Windows for the graphics card. Database, API and dashboard run in Docker. Austin pictures are only ever in memory.
+
+**Commands** (project folder, Docker Desktop running):
+
+```bash
+bash scripts/make-env.sh                     # random database password in .env, not in git
+docker compose up -d --build                 # dashboard on http://localhost:8094
+export PYTHONPATH=src HF_HUB_OFFLINE=1
+.venv/Scripts/python scripts/outline.py      # draw the roads on http://localhost:8766, then Ctrl+C
+.venv/Scripts/python scripts/monitor.py      # leave it running
+```
+
+Recordings, for testing the alert rules and for the replay page (about 3.6 GB read, several hours, safe to rerun):
+
+```bash
+.venv/Scripts/python scripts/fetch_stream.py TIMESTAMP 2024-08
+.venv/Scripts/python scripts/fetch_stream.py CAM_CB_03 2022-06
+.venv/Scripts/python scripts/fetch_stream.py CAM_BF_01 2022-05 --every 2
+```
+
+**Files**
+- `src/flood/live/austin.py`: cameras, crossings and rain. `look.py`: can the road be seen. `state.py`: alarm line and alerts. `watch.py`: one camera, start to finish. `store.py`: database.
+- `scripts/monitor.py`: the loop. `scripts/outline.py` and `.html`: the outline page. `scripts/play.py`: the same rules over a recording.
+- `src/flood/api/main.py`, `web/`, `deploy/`, `compose.yaml`: API, dashboard and containers.
+
+FAILED: `pip check` said psycopg needs tzdata, because the packages were installed without their dependencies. Fix: installed tzdata, which is in the lock file.
+
+FAILED: `/live/24.jpg` gave 502 in the first seconds. Not a fault: the picture server starts after the camera list is loaded.
+
+**Verify:** `curl localhost:8094/api/healthz` says ok, `curl localhost:8094/api/cameras` shows a recent `seen` time per camera, and `pytest` passes.
+
+**Concepts**
+- *Hysteresis:* one line to start an alert and a lower one to end it, so a score near the line does not make it flicker.
+- *A camera's own normal:* a steady reflection or a bit of creek raises every score. Comparing with that camera's usual clear scores removes it.

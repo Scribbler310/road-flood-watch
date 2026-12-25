@@ -20,9 +20,13 @@ def view_of(camera: str, time_utc: str) -> str:
 
 
 def roads(view: str, height: int, width: int) -> list[np.ndarray]:
+    return outlines(VIEWS[view]["road"], height, width)
+
+
+def outlines(parts, height: int, width: int) -> list[np.ndarray]:
     """One mask per road in the view, so a flooded side street is not averaged away by a dry main road."""
     out = []
-    for part in VIEWS[view]["road"]:
+    for part in parts:
         im = Image.new("1", (width, height))
         ImageDraw.Draw(im).polygon([(x * width, y * height) for x, y in part], fill=1)
         out.append(np.array(im))

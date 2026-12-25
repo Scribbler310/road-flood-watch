@@ -10,8 +10,8 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 
 
-def load(path: str, side=1024) -> Image.Image:
-    """Open a picture with its long side at most this many pixels."""
+def load(path, side=1024) -> Image.Image:
+    """Open a picture (a path, or bytes in memory) with its long side at most this many pixels."""
     with Image.open(path) as im:
         im.draft("RGB", (side, side))
         im = im.convert("RGB")
@@ -65,19 +65,20 @@ class GroundedSam:
 
 
 class Scene:
-    """EoMT trained on ADE20K scenes. Adds up the chance of every water class."""
+    """EoMT trained on ADE20K scenes. Adds up the chance of every class asked for, water by default."""
 
     WATER = {"water", "sea", "river", "lake", "pool", "swimming pool", "waterfall"}
+    ROAD = {"road", "route"}
 
-    def __init__(self):
+    def __init__(self, classes=WATER):
         from transformers import AutoImageProcessor, EomtForUniversalSegmentation
 
         name = "tue-mps/ade20k_semantic_eomt_large_512"
         self.proc = AutoImageProcessor.from_pretrained(name)
         self.net = EomtForUniversalSegmentation.from_pretrained(name).to(DEV).eval()
         names = self.net.config.id2label
-        self.ids = [int(k) for k, v in names.items() if self.WATER & {w.strip() for w in v.lower().split(",")}]
-        assert self.ids, "no water class found"
+        self.ids = [int(k) for k, v in names.items() if classes & {w.strip() for w in v.lower().split(",")}]
+        assert self.ids, "no such class"
 
     @torch.inference_mode()
     def __call__(self, im):

@@ -9,13 +9,17 @@ amd-torch-device-gfx1201==2.15.0+rocm10.2.0 ; sys_platform == 'win32'
     #   road-flood-watch
     #   torch
 annotated-doc==0.0.7
-    # via typer
+    # via
+    #   fastapi
+    #   typer
 annotated-types==0.8.0
     # via pydantic
 anyio==4.16.0
     # via
+    #   fastapi
     #   httpx
     #   httpx2
+    #   starlette
 certifi==2026.11.20
     # via
     #   httpcore
@@ -27,6 +31,7 @@ colorama==0.4.6 ; sys_platform == 'win32'
     #   pytest
     #   tqdm
     #   typer
+fastapi==0.168.4
 filelock==4.7.0
     # via
     #   huggingface-hub
@@ -86,6 +91,8 @@ numpy==2.5.5
     #   transformers
 opencv-python==5.1.0.95
     # via road-flood-watch
+opentelemetry-api==1.46.2
+    # via fastapi
 packaging==26.4
     # via
     #   huggingface-hub
@@ -98,8 +105,14 @@ pillow==13.0.0
     #   torchvision
 pluggy==1.7.0
     # via pytest
+psycopg==3.3.11
+    # via road-flood-watch
+psycopg-binary==3.3.11 ; implementation_name != 'pypy'
+    # via psycopg
 pydantic==2.14.4
-    # via typer
+    # via
+    #   fastapi
+    #   typer
 pydantic-core==2.50.5
     # via pydantic
 pygments==2.21.1
@@ -147,6 +160,8 @@ setuptools==84.2.1 ; sys_platform == 'linux' or sys_platform == 'win32'
     # via torch
 shellingham==1.5.4
     # via typer
+starlette==1.11.2
+    # via fastapi
 sympy==1.14.0 ; sys_platform == 'linux' or sys_platform == 'win32'
     # via torch
 tokenizers==0.23.3
@@ -182,11 +197,19 @@ typer==0.29.5
 typing-extensions==4.16.0
     # via
     #   anyio
+    #   fastapi
     #   httpx2
     #   huggingface-hub
+    #   opentelemetry-api
+    #   psycopg
     #   pydantic
     #   pydantic-core
+    #   starlette
     #   torch
     #   typing-inspection
 typing-inspection==0.4.5
-    # via pydantic
+    # via
+    #   fastapi
+    #   pydantic
+tzdata==2026.6 ; sys_platform == 'win32'
+    # via psycopg

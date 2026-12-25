@@ -1,0 +1,8 @@
+.git
+.venv
+data
+runs
+models
+web/node_modules
+web/dist
+.env

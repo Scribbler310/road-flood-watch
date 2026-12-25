@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Road outlines</title>
+<style>
+body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #16181a; color: #eee; }
+main { max-width: 1100px; margin: auto; padding: 12px 16px; }
+h1 { font-size: 18px; margin: 0; } p { margin: 4px 0 10px; color: #bbb; }
+#box { position: relative; line-height: 0; } img { width: 100%; max-height: 72vh; object-fit: fill; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+polygon { fill: #ffb00044; stroke: #ffb000; stroke-width: 3; vector-effect: non-scaling-stroke; }
+polyline { fill: none; stroke: #4cc3ff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+button { font: inherit; padding: 9px 14px; border-radius: 6px; border: 1px solid #666; background: #2a2d30; color: #fff; cursor: pointer; }
+button:hover { background: #3a3e42; } button.main { background: #1d6b3f; border-color: #1d6b3f; }
+kbd { opacity: .7; margin-left: 6px; }
+</style>
+<main>
+<h1 id="name">Loading</h1><p id="info"></p>
+<div id="box"><img id="pic" alt=""><svg viewBox="0 0 1 1" preserveAspectRatio="none" id="svg"></svg></div>
+<nav>
+<button class="main" id="ok">Outline is right<kbd>Enter</kbd></button>
+<button id="none">No road to watch here<kbd>N</kbd></button>
+<button id="clear">Draw my own<kbd>D</kbd></button>
+<button id="close">Finish this shape<kbd>F</kbd></button>
+<button id="undo">Undo point<kbd>Z</kbd></button>
+<button id="reset">Suggested outline<kbd>R</kbd></button>
+<button id="back">Previous<kbd>&larr;</kbd></button><button id="next">Next<kbd>&rarr;</kbd></button>
+</nav>
+<p>The orange area should cover the driving lanes where cars would hit water. Leave out the creek, grass and paths. To draw: press D, click around the road, then Enter. Press F between two separate roads. If it is too dark to tell, press the right arrow and come back in daylight.</p>
+</main>
+<script>
+let S, i = 0, road = [], open = []
+const $ = id => document.getElementById(id), pts = a => a.map(p => p.join()).join(' ')
+const draw = () => { $('svg').innerHTML = road.map(r => `<polygon points="${pts(r)}"/>`).join('') + (open.length ? `<polyline points="${pts([...open, open[0]])}"/>` : '') }
+function show(k) {
+  i = Math.max(0, Math.min(S.cameras.length - 1, k))
+  const c = S.cameras[i], s = S.saved[c.id], done = S.cameras.filter(c => S.saved[c.id]).length
+  $('name').textContent = c.name
+  $('info').textContent = `${i + 1} of ${S.cameras.length}, ${done} saved. ` + (s ? (s.use ? 'Saved outline shown.' : 'Saved as: no road to watch.') : c.proposed.length ? 'Suggested outline shown.' : 'No road was found. Draw one, or press N.')
+  $('pic').src = '/pic/' + c.id; road = structuredClone(s?.use ? s.road : c.proposed); open = []; draw()
+}
+const finish = () => { if (open.length > 2) road.push(open); open = []; draw() }
+async function save(use) {
+  if (use) { finish(); if (!road.length) { $('info').textContent = 'Nothing outlined yet. Draw the road, or press N.'; return } }
+  const c = S.cameras[i], d = { id: c.id, use, road: use ? road : [] }
+  const r = await fetch('/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).catch(() => ({}))
+  if (!r.ok) { $('info').textContent = 'Not saved. Is the program still running?'; return }
+  S.saved[c.id] = { use, road: d.road }
+  if (S.cameras.every(c => S.saved[c.id])) { show(i); $('info').textContent = `All ${S.cameras.length} done. You can close this page.` } else show(i + 1)
+}
+const act = { ok: () => save(true), none: () => save(false), clear: () => { road = []; open = []; draw() }, close: finish,
+  undo: () => { open.length ? open.pop() : road.pop(); draw() }, reset: () => { road = structuredClone(S.cameras[i].proposed); open = []; draw() },
+  back: () => show(i - 1), next: () => show(i + 1) }
+const keys = { Enter: 'ok', n: 'none', d: 'clear', f: 'close', z: 'undo', r: 'reset', ArrowLeft: 'back', ArrowRight: 'next' }
+for (const k in act) $(k).onclick = e => { e.currentTarget.blur(); act[k]() }
+onkeydown = e => { const k = keys[e.key.length > 1 ? e.key : e.key.toLowerCase()]; if (k && !e.repeat && !e.ctrlKey) { e.preventDefault(); act[k]() } }
+$('svg').onclick = e => { const b = $('svg').getBoundingClientRect(); open.push([+((e.clientX - b.x) / b.width).toFixed(3), +((e.clientY - b.y) / b.height).toFixed(3)]); draw() }
+fetch('/state').then(r => r.json()).then(s => { S = s; const k = s.cameras.findIndex(c => !s.saved[c.id]); show(k < 0 ? 0 : k) })
+</script></html>
