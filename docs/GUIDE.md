@@ -64,3 +64,17 @@ FAILED: Sazara first gave 253 pictures without masks. Its masks are named label_
 - *Repeat labels:* labelling a few pictures twice shows how often one person agrees with themselves. No model can be judged more finely than that.
 
 **Result:** 720 pictures downloaded, 6 failed the first time and worked on a rerun. Queue: 300 pictures (140 locked, 160 tuning; 186 day, 94 night, 20 with an unreliable clock) plus 20 repeats. The published label is flooded for 172 and not flooded for 128.
+
+**Extra pictures and freezing** (same day):
+
+```bash
+.venv/Scripts/python scripts/collect_caltrans.py --rounds 24 --minutes 40   # about 16 hours
+.venv/Scripts/python scripts/freeze_eval.py            # prints counts, repeats and disagreements
+.venv/Scripts/python scripts/freeze_eval.py --freeze   # writes labels/eval_v1.csv, once only
+```
+
+FAILED: the first Caltrans trial saved 16 "Temporarily Unavailable" cards as if they were road pictures. Found by looking at the pictures. Fix: `usable()` rejects the cards, and only working cameras are picked.
+
+**Verify:** `sha256sum labels/eval_v1.csv` matches the value in EVAL_V1.md.
+
+**Result:** labelling stopped at 207 of 300. Output matched on 20 of 20 repeats. Water on the road: 18 locked and 23 tuning pictures. By the stricter rule, many pictures the dataset calls flooded count as road clear, because a car can pass.

@@ -31,3 +31,7 @@
 TinyCamML pictures can show people and number plates. They stay in data/, which git ignores, and are never published.
 
 **ATXfloods terms:** still not confirmed. Two City of Austin addresses tried for terms returned 404. A second review says the city reserves rights not expressly granted, but gave no link.
+
+## Caltrans road pictures (from 2026-12-24)
+
+60 cameras in six districts, one picture each every 40 minutes, up to 24 rounds. Stored in `data/caltrans/` only, never committed or published. Meant as dry and wet roads for training. No water masks. Each picture must be checked by eye before it counts as "no water".
