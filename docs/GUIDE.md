@@ -279,6 +279,18 @@ FAILED: a check script waited ten minutes for keyboard input because of a stray 
 - *Error analysis:* look at the mistakes one by one and count causes before deciding what to fix.
 - *Spearman correlation:* do two things rise together, whatever their units? 1 is always, 0 is no relation.
 
+## Demo video and website clip (2026-12-25)
+
+```bash
+node scripts/demo/capture.cjs <playwright-core folder> runs/demo/app   # dashboard screens, Austin pictures blocked
+node scripts/demo/render.cjs <playwright-core folder>                  # draws every screen once
+python scripts/demo/encode.py                                          # MP4 files and subtitles, needs PyAV
+```
+
+Before these, copy the two Overpass fonts from `web/node_modules/@fontsource/overpass/files/` to `runs/demo/f400.woff2` and `f700.woff2`. The recording is the beach street on 21 August 2024 from 8:54 to 11:00 AM, a stretch checked by eye to show no people, cars or plates.
+
+FAILED: the first version left out the flooded picture in the opening, because the list of pictures started one too early. Found on a contact sheet of every screen. Fix: start one picture later.
+
 ## Troubleshooting
 
 | What you see | Cause | What to do |

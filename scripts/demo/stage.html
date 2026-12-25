@@ -1,0 +1,94 @@
+<!doctype html><meta charset="utf8"><title>Demo stage</title>
+<style>
+@font-face{font-family:Overpass;src:url(../../runs/demo/f400.woff2);font-weight:400}
+@font-face{font-family:Overpass;src:url(../../runs/demo/f700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#14212b;--soft:#55646f;--sign:#f6c500;--water:#0f6fb5}
+body{width:1920px;height:1080px;overflow:hidden;background:#14212b;font:400 40px/1.25 Overpass;color:#fff;position:relative}
+.scene{position:absolute;inset:0 0 144px;display:none;background:#fff;color:var(--ink)}.scene.on{display:block}
+.dark{background:var(--ink);color:#fff}
+.cap{position:absolute;left:0;right:0;bottom:0;height:144px;background:var(--ink);border-top:6px solid var(--sign);display:grid;place-items:center;font-size:46px;font-weight:700;padding:8px 60px 0;text-align:center}
+.full{width:1920px;height:936px;display:block}
+.pic{position:relative;width:1248px;height:936px;background:#000}.pic img{width:100%;height:100%;display:block}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}.pic polygon{fill:none;stroke:var(--sign);stroke-width:4;vector-effect:non-scaling-stroke}
+.side{position:absolute;left:1248px;right:0;top:0;bottom:0;padding:90px 60px}
+.time{font-size:104px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.credit{position:absolute;bottom:26px;font-size:22px;line-height:1.35;color:#9fb0bb;left:60px;right:60px}
+.big{font-size:104px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.mid{padding:0 150px;position:absolute;top:50%;transform:translateY(-50%);left:0;right:0}
+.ring{position:absolute;border:7px solid var(--sign);border-radius:10px}
+.steps{position:absolute;top:500px;left:90px;right:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:44px}
+.steps div{border-top:7px solid var(--water);padding-top:22px;opacity:.16}.steps div.on{opacity:1}
+.steps b{display:block;font-size:44px;line-height:1.1}.steps span{display:block;font-size:32px;color:var(--soft);margin-top:12px}
+.res{position:absolute;top:130px;left:120px;right:120px;display:grid;grid-template-columns:1fr 1fr;gap:100px}
+.res b{display:block;font-size:180px;line-height:1;letter-spacing:-.02em}.res small{font-size:80px;letter-spacing:0;color:var(--soft)}.res p{font-size:46px;margin-top:14px}.res i{font-style:normal;font-size:32px;color:var(--soft);display:block;margin-top:14px}
+.note{position:absolute;left:120px;right:120px;bottom:90px;font-size:40px;color:var(--soft)}
+.fog{width:1248px;height:936px;background:url(../../docs/img/hard_views.jpg) 0 0/auto 936px}
+/* website clip */
+.clip{width:960px;height:720px}.clip .cap,.clip .scene{display:none}.clip #loop{display:block;inset:0}
+#loop{display:none;position:absolute}#loop .pic{width:960px;height:720px}
+#loop .tag{position:absolute;left:24px;top:24px;font-size:34px;font-weight:700;padding:10px 18px 5px;background:#14212be6}#loop .tag.water{background:var(--sign);color:var(--ink)}
+#loop .t{position:absolute;right:24px;top:24px;font-size:30px;padding:12px 16px 6px;background:#14212be6;font-variant-numeric:tabular-nums}
+#loop .plot{position:absolute;left:0;right:0;bottom:0;height:170px;background:#14212be6}
+</style>
+<body>
+<section class="scene dark" id="street"><div class="pic"><img></div><div class="side"><p class="time"></p><p style="margin-top:22px">21 August 2024</p><p style="color:#9fb0bb">A beach street in North Carolina</p></div><p class="credit" style="left:1308px">Pictures: TinyCamML, CC BY 4.0, enlarged</p></section>
+<section class="scene dark" id="problem"><div class="mid big"><p>A camera was already there.</p><p id="p2" style="color:var(--sign);margin-top:40px">Nobody can watch every camera.</p></div></section>
+<section class="scene" id="live"><img class="full" src="../../runs/demo/app/live.png"><div class="ring" style="left:1422px;top:84px;width:484px;height:86px"></div></section>
+<section class="scene" id="replay"><img class="full"><div class="ring" id="r2" style="left:1147px;top:147px;width:206px;height:62px;border-color:var(--ink)"></div></section>
+<section class="scene" id="how"><img src="../../docs/img/water_found.jpg" style="position:absolute;top:60px;left:90px;width:1740px"><div class="steps"><div><b>Find water</b><span>DINOv2, trained further on public flood photos</span></div><div><b>Keep the road</b><span>One outline per camera, drawn once</span></div><div><b>Compare</b><span>Take off what the camera shows when clear</span></div><div><b>Wait for three</b><span>High pictures in a row, then an alert</span></div></div><p class="credit" style="left:90px;color:var(--soft)">Pictures: U.S. Geological Survey. Water found by the model, in blue.</p></section>
+<section class="scene" id="results"><div class="res"><div><b>37<small> of 38</small></b><p>floods found</p><i>95% interval: 90% to 100%</i></div><div><b>26<small> of 125</small></b><p>clear pictures flagged by mistake</p><i>95% interval: 9% to 35%</i></div></div><p class="note">One picture at a time, 163 pictures over 29 days. A camera in another town, never used in training or settings, scored once.</p></section>
+<section class="scene dark" id="limits"><div class="fog"></div><div class="side"><p style="font-size:60px;font-weight:700;line-height:1.1">Still open</p><p style="margin-top:36px">A wet or fogged lens can look like water.</p><p style="margin-top:36px" id="l2">Live since 25 December 2026. No flood in view yet.</p></div><p class="credit" style="left:1308px">Picture: U.S. Geological Survey. Blue: marked as water.</p></section>
+<section class="scene dark" id="end"><div class="mid"><p class="big">Road flood watch</p><p style="font-size:54px;margin-top:36px">github.com/Scribbler310/road-flood-watch</p></div><p class="credit" style="left:150px">Prototype for sorting cameras for an operator, not for public warnings. Recorded street: TinyCamML, zenodo.org/records/16740295, CC BY 4.0, enlarged. River pictures: U.S. Geological Survey. Map: OpenStreetMap contributors.</p></section>
+<div class="cap"><span></span></div>
+<div id="loop"><div class="pic"><img><svg viewBox="0 0 1 1" preserveAspectRatio="none"></svg></div><p class="tag"></p><p class="t"></p><svg class="plot" viewBox="0 0 960 170"><path id="cutl" stroke="#fff" stroke-width="2" stroke-dasharray="8 7" fill="none"/><path id="scl" stroke="#5db8ff" stroke-width="5" fill="none" stroke-linejoin="round"/><circle r="8" fill="#5db8ff"/><text x="24" y="34" fill="#cdd7de" font-size="22">Water score</text><text id="al" x="936" fill="#fff" font-size="22" text-anchor="end">Alarm line</text></svg></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s)
+const BEATS=[ // scene, seconds, caption, options
+['street',8,'This street went from dry to under water in 18 minutes.',{from:30,hold:[1,1.2,1.5,1.3,3]}],
+['problem',3,'',{}],['problem',4,'Cities already have cameras up. Someone has to be looking at the right one.',{p2:1}],
+['live',6,'Road flood watch checks 20 creek crossings in Austin, every 3 minutes.',{}],
+['live',5,'Staff see one short list: the roads that need a look.',{ring:1}],
+['replay',6,'Here is the same street, played back through the live rules.',{from:26,hold:[.9,.9,.9,.9,.9,1.5]}],
+['replay',4.5,'Water inside the road outline raises the score.',{from:33,hold:[2,2.5]}],
+['replay',4.5,'Three high pictures in a row, and the alert goes out.',{from:35,hold:[4.5],alert:1}],
+['replay',6,'First water at 10:08. Alert at 10:24.',{from:36,hold:[1,1,1,1,1,1]}],
+['how',10,'About 21 ms a picture, on one consumer graphics card.',{steps:1}],
+['results',9,'Tested on a camera in a town it had never seen.',{}],
+['limits',4.5,'The weak spot is the lens, because fog and drops come with rain.',{}],['limits',4.5,'The live log is running and waiting for rain.',{l2:1}],
+['end',6,'The code, the test results and the failures are all public.',{}]]
+const total=BEATS.reduce((a,b)=>a+b[1],0)
+let D
+const clock=s=>new Date(s.time).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})
+const pic=s=>'../../data/stream/'+s.picture.slice(8)
+function stepAt(o,t){let k=o.from,a=0;for(const h of o.hold){a+=h;if(t<a)return k;k++}return o.from+o.hold.length-1}
+/** Draw the moment t. Returns a text that changes only when the screen does. */
+function show(t){
+  let a=0,i=0;while(i<BEATS.length-1&&t>=a+BEATS[i][1])a+=BEATS[i++][1]
+  const [id,,cap,o]=BEATS[i],u=t-a,k=o.hold?stepAt(o,u):0
+  const n=o.steps?Math.min(4,1+Math.floor(u/1.9)):0
+  const key=[i,k,n].join()
+  if(key===window.last)return key
+  window.last=key
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id))
+  $('.cap span').textContent=cap
+  if(id==='street'){$('#street img').src=pic(D.steps[k]);$('#street .time').textContent=clock(D.steps[k])}
+  if(id==='replay')$('#replay img').src=`../../runs/demo/app/replay_${k}.png`
+  $('#p2').style.visibility=o.p2?'visible':'hidden';$('#l2').style.visibility=o.l2?'visible':'hidden';$('.ring').style.display=o.ring?'':'none';$('#r2').style.display=o.alert?'':'none'
+  document.querySelectorAll('.steps div').forEach((d,j)=>d.classList.toggle('on',j<n))
+  return key
+}
+const F=26,L=41,X=j=>24+(j-F)/(L-F)*912,Y=v=>158-v*112
+function loop(k){
+  const s=D.steps[k];document.body.className='clip'
+  $('#loop img').src=pic(s)
+  $('#loop .pic svg').innerHTML=D.road.map(r=>`<polygon points="${r.map(p=>p.join()).join(' ')}"/>`).join('')
+  const w=s.state==='water';$('#loop .tag').textContent=w?'Alert: water on the road':s.score>s.cut?`High picture ${k-32} of 3`:'Road clear';$('#loop .tag').className='tag'+(w?' water':'')
+  $('#loop .t').textContent=clock(s)
+  const pts=D.steps.slice(F,k+1).map((q,j)=>[X(F+j),Y(q.score)])
+  $('#scl').setAttribute('d','M'+pts.map(p=>p.join()).join('L'));$('#cutl').setAttribute('d',`M24 ${Y(s.cut)}H936`)
+  $('#al').setAttribute('y',Y(s.cut)-8)
+  const c=$('#loop circle');c.setAttribute('cx',pts.at(-1)[0]);c.setAttribute('cy',pts.at(-1)[1])
+}
+const ready=()=>Promise.all([document.fonts.ready,...[...document.images].filter(i=>i.src&&i.offsetParent).map(i=>i.decode())])
+</script>
