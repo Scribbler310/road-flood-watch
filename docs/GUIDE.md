@@ -1,5 +1,20 @@
 # Guide
 
+How this was built, step by step, with the commands that failed as well.
+
+**Shortest way to check the numbers**
+
+| You have | You can do |
+|---|---|
+| Only this repository | read `results/`, run `pytest`, start the dashboard and API |
+| The released weights as well (`models/water.pt`) | `scripts/tiny_eval.py models/water.pt`, on a CPU |
+| TinyCamML pictures fetched with the Phase 1 commands | the labelled scores: `predict.py`, `evaluate.py`, `score_locked.py` rehearsal |
+| The recordings | `score_recordings.py`, `before_after.py` |
+
+- **To repeat the tables, use the released weights.** Training again gives close but not identical numbers. Put the file at `runs/masks_only/weights.pt`.
+- **Caltrans numbers cannot be repeated exactly.** The pictures came from a live feed on 24 December 2026 and are not republished.
+- **Linux:** packages come from `uv sync --group dev`, with CPU PyTorch. The Windows steps below are for an AMD card.
+
 ## Phase 0: discover
 
 **What and why:** check that the data exists before building anything. Nothing was installed.
@@ -221,3 +236,63 @@ Outlines saved in `config/austin.json`. The trial monitor was stopped, its readi
 The monitor runs on Windows, not in Docker, so it stops when the PC sleeps or restarts. Start it again with the command above; each camera then needs 5 clear pictures, about 15 minutes, to relearn its clear view.
 
 FAILED: every restart logged the crossings that were already closed a second time. Found by reading `/api/closures` after a restart. Fix: the monitor now reads the last logged status from the database first. The repeated rows were deleted, keeping the earliest of each.
+
+## Phase 4: mistakes, checks and write-up (2026-12-25)
+
+**What and why:** find out what goes wrong and why, fix what can be fixed, and make every push check itself.
+
+```bash
+export PYTHONPATH="src;scripts" HF_HUB_OFFLINE=1
+.venv/Scripts/python scripts/caltrans_check.py       # false alarms on roads with no water, results/caltrans.json
+.venv/Scripts/python scripts/find_failures.py        # picture sheets in runs/failures/, then tag by eye
+.venv/Scripts/python scripts/train.py lens_roads2 --roads 0.1667 --lens 0.4     # about 4 minutes
+.venv/Scripts/python scripts/predict.py runs/lens_roads2/weights.pt tune val webcoos --name lens_roads2
+.venv/Scripts/python scripts/evaluate.py lens_roads2
+.venv/Scripts/python scripts/score_recordings.py     # live rules over the recordings
+.venv/Scripts/python scripts/before_after.py         # which tagged mistakes still raise an alert
+curl -s https://api.waterdata.usgs.gov/nims/v0/cameras -o data/hivis/cameras.json   # make data/hivis first
+.venv/Scripts/python scripts/fetch_hivis.py          # 10 rivers, about 5 minutes. See the FAILED note first
+.venv/Scripts/python scripts/gauge_check.py          # results/gauge.json
+.venv/Scripts/python scripts/figures.py              # docs/img/
+.venv/Scripts/python scripts/export_weights.py runs/masks_only/weights.pt models/water.pt    # 177 MB for the release
+.venv/Scripts/python scripts/tiny_eval.py models/water.pt
+```
+
+**Verify:** `tiny_eval.py` prints IoU 0.947 and exits with 0. `before_after.py` shows dry ground 20, then 2.
+
+Results: README.md and results/error_analysis.md. Choices: DECISIONS 53 to 61.
+
+FAILED: a usual picture learned from many clear ones, used for both levels, lost floods on the beach street. Used by time of day and for the alert level only, it loses none (DECISIONS 57).
+
+FAILED: three training runs with invented lens dirt. None met the rule written down before scoring (DECISIONS 56).
+
+FAILED: `tiny_eval.py` reported failure when all was well. `sys.exit(False)` prints "False" and exits with 1, because Python treats only whole numbers and None as codes here. Found by checking the exit code in a clean Linux container. Fix: exit with 0 or a message, and tested both ways.
+
+FAILED: the tests did not start in a clean Linux container: `libGL.so.1: cannot open shared object file`. OpenCV needs it. Fix: CI installs `libgl1` and `libglib2.0-0`.
+
+FAILED: the live rain data stopped with error 429. The river download had used up the 1,000 requests an hour USGS allows without a key, and the live service shares that allowance. The service kept watching and stopped learning, as designed. Fix: none needed, it returns within the hour. Do not run `fetch_hivis.py` while the live log matters.
+
+FAILED: a check script waited ten minutes for keyboard input because of a stray `python -`. Fix: removed the line, and gave Docker commands no input (`</dev/null`).
+
+**Concepts**
+- *Quality gate:* a test that fails when the model's answers get worse, not only when code breaks.
+- *Error analysis:* look at the mistakes one by one and count causes before deciding what to fix.
+- *Spearman correlation:* do two things rise together, whatever their units? 1 is always, 0 is no relation.
+
+## Troubleshooting
+
+| What you see | Cause | What to do |
+|---|---|---|
+| `Invalid entry point name amdclang++` from `uv sync` on Windows | uv refuses a name in AMD's package | install `requirements-windows.txt` with pip, as in Phase 1 |
+| `ModuleNotFoundError: evaluate` or `flood` | wrong separator in PYTHONPATH | Windows needs `src;scripts`, Linux `src:scripts` |
+| `429 Too Many Requests` from Hugging Face | a web request at every step | `export HF_HUB_OFFLINE=1` once the models are downloaded |
+| `EomtLoss requires the scipy library` | scipy missing | install from the lock file |
+| `MIOpen: Warning ... File is unreadable` | a cache file AMD does not ship for this card | ignore, results are not affected |
+| `run scripts/make-env.sh first` from Docker | no database password yet | `bash scripts/make-env.sh` |
+| `/live/24.jpg` gives 502 or 404 | the monitor is starting | wait for the first round, about 3 minutes |
+| Every camera reads "starting" or its time is old | the monitor is not running | start `scripts/monitor.py`. It stops when the PC sleeps |
+| `no rain data` in the log | USGS is down, or its hourly limit is used up | wait. Cameras stop learning until it returns, but still watch |
+| `database away, N rows waiting` | the database container is down | `docker compose up -d`. The rows are written when it returns |
+| A camera says "camera moved" | its view changed | draw it again with `scripts/outline.py`, then restart the monitor |
+| `results/locked.json exists` | the locked camera was already scored | intended. Use new pictures for a new blind test |
+| `libGL.so.1` missing on Linux | OpenCV needs it | `apt-get install libgl1 libglib2.0-0` |

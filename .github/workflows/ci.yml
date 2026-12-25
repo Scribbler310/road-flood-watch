@@ -1,0 +1,46 @@
+# Lint, tests, a small quality gate on public-domain pictures, and the containers. No GPU and no live camera needed.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Install (locked, CPU torch on Linux)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglib2.0-0 # OpenCV needs them
+          pip install uv==0.14.0
+          uv sync --frozen --group dev
+      - run: uv run --no-sync ruff check . && uv run --no-sync ruff format --check .
+      - run: uv run --no-sync pytest -q
+      - name: Water outlines have not got worse
+        env: { PYTHONPATH: src, GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download weights-v1 --pattern water.pt --dir models
+          uv run --no-sync python scripts/tiny_eval.py models/water.pt
+
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the dashboard, API and database
+        run: |
+          bash scripts/make-env.sh
+          mkdir -p data/replay data/stream
+          docker compose up -d --build --wait
+      - name: They answer
+        run: |
+          curl -sf http://127.0.0.1:8094/ | grep -qi "flood"
+          curl -sf http://127.0.0.1:8094/api/healthz | grep -q ok
+      - if: failure()
+        run: docker compose logs

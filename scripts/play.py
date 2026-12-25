@@ -15,6 +15,8 @@ import numpy as np
 
 from flood.live import look
 from flood.live.state import Camera, Rules
+from flood.live.usual import Usual
+from flood.live.watch import REFERENCE_MAX
 from flood.segment import Trained, load, resize
 from flood.tinycam import sun_elevation
 from flood.views import VIEWS, clear_picture, outlines, view_of
@@ -53,8 +55,8 @@ def facts(camera: str, todo: list[dict]) -> dict:
     return have
 
 
-def play(camera: str, todo: list[dict], got: dict, rules: Rules, learn: bool) -> list[dict]:
-    cam, out, sharp, view = Camera(rules), [], {}, None
+def play(camera: str, todo: list[dict], got: dict, rules: Rules, learn: bool, by_time: bool = False) -> list[dict]:
+    cam, out, sharp, view, usual = Camera(rules), [], {}, None, Usual()
     of = lambda p: got[hashlib.sha1(p.encode()).hexdigest()]  # noqa: E731
     for r in todo:
         t = dt.datetime.fromisoformat(r["time_utc"])
@@ -63,24 +65,38 @@ def play(camera: str, todo: list[dict], got: dict, rules: Rules, learn: bool) ->
         if v != view:  # a new view starts from nothing, as it would live
             view, sharp = v, {False: [], True: []}
             cam.clear.clear()
+            usual = Usual()
         x, c = of(r["path"]), clear_picture(v, str(int(night)))
-        w = x[:-2].reshape(SMALL)
-        if c:
-            w = np.clip(w - of(c)[:-2].reshape(SMALL), 0, 1)
-        usual = np.median(sharp[night][-100:]) if len(sharp[night]) >= 20 else None
+        full = x[:-2].reshape(SMALL)
+        clear = of(c)[:-2].reshape(SMALL) if c else np.zeros(SMALL)
+        normal = np.median(sharp[night][-100:]) if len(sharp[night]) >= 20 else None
         why = (
             "too dark"
             if x[-1] > look.BLACK
             else "blurred or blocked lens"
-            if usual and x[-2] < look.SHARP * usual
+            if normal and x[-2] < look.SHARP * normal
             else ""
         )
-        score = None if why else max(float(w[m].mean()) for m in outlines(VIEWS[v]["road"], *SMALL))
+        wettest = lambda w: max(float(w[m].mean()) for m in outlines(VIEWS[v]["road"], *SMALL))  # noqa: B023, E731
+        raw = score = None if why else wettest(np.clip(full - clear, 0, 1))
+        if by_time and not why and (u := usual.at(t)) is not None:
+            score = wettest(np.clip(full - np.maximum(clear, u), 0, 1))
         if not why:
             sharp[night].append(float(x[-2]))
         cut = cam.cut
-        state = cam.see(score, trusted_clear=learn and r["published"] == "not_flooded")
-        step = {"time": r["time_utc"], "picture": r["path"], "score": score, "cut": cut, "state": state, "note": why}
+        trusted = learn and r["published"] == "not_flooded"
+        state = cam.see(score, trusted_clear=trusted, some_score=raw)
+        if by_time and trusted and raw is not None and state != "water" and raw < REFERENCE_MAX:
+            usual.learn(t, full)
+        step = {
+            "time": r["time_utc"],
+            "picture": r["path"],
+            "score": score,
+            "raw": raw,
+            "cut": cut,
+            "state": state,
+            "note": why,
+        }
         out.append(step | {"published": r["published"], "night": night})
     return out
 
@@ -121,7 +137,10 @@ if __name__ == "__main__":
     ap.add_argument("--up", type=int, default=Rules.up)
     ap.add_argument("--down", type=int, default=Rules.down)
     ap.add_argument("--learn", action="store_true")
+    ap.add_argument("--by-time", action="store_true", help="take off what is usual at this time of day")
     args = ap.parse_args()
     todo = rows(args.camera)
-    steps = play(args.camera, todo, facts(args.camera, todo), Rules(up=args.up, down=args.down), args.learn)
+    steps = play(
+        args.camera, todo, facts(args.camera, todo), Rules(up=args.up, down=args.down), args.learn, args.by_time
+    )
     print(json.dumps(events(steps), indent=1))

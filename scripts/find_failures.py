@@ -67,7 +67,10 @@ def recordings() -> list[dict]:
 
 def tile(n: int, r: dict, got: dict) -> Image.Image:
     """The picture, and beside it the water the model saw (blue) with the road outline."""
-    im = Image.open(r["path"]).convert("RGB").resize((480, 360))
+    im = Image.open(r["path"]).convert("RGB")
+    if r["source"] == "caltrans":  # the maps were made without the caption bar
+        im = im.crop((0, 0, im.width, im.height - 24))
+    im = im.resize((480, 360))
     if r["source"] == "caltrans":
         z = np.load(f"runs/caltrans/{key(r['path'])}.npz")
         w, parts = z["w"] / 255, []

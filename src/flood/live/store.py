@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS reading (
     note text NOT NULL, night boolean NOT NULL, had_reference boolean NOT NULL, crossing text, rain_mm real,
     ms real NOT NULL, model text NOT NULL, PRIMARY KEY (camera_id, time)
 );
+-- score is what the alert line is applied to. raw is the same without the usual water for this time of day.
+ALTER TABLE reading ADD COLUMN IF NOT EXISTS raw real;
 -- verdict is what the person at the screen said: water or false alarm.
 CREATE TABLE IF NOT EXISTS alert (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, camera_id text REFERENCES camera, started timestamptz NOT NULL,
@@ -73,9 +75,9 @@ class Store:
         )
 
     def reading(self, camera, time, **r) -> None:
-        cols = ("score", "cut", "state", "note", "night", "had_reference", "crossing", "rain_mm", "ms", "model")
+        cols = ("score", "raw", "cut", "state", "note", "night", "had_reference", "crossing", "rain_mm", "ms", "model")
         self.add(
-            f"INSERT INTO reading (camera_id, time, {', '.join(cols)}) VALUES ({', '.join(['%s'] * 12)})"
+            f"INSERT INTO reading (camera_id, time, {', '.join(cols)}) VALUES ({', '.join(['%s'] * 13)})"
             " ON CONFLICT DO NOTHING",
             (camera, time, *(r[c] for c in cols)),
         )

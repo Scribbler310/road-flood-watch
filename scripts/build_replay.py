@@ -24,7 +24,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
     todo = rows(args.camera)
     steps = play(
-        args.camera, todo, facts(args.camera, todo), Rules(), learn=True
+        args.camera, todo, facts(args.camera, todo), Rules(), learn=True, by_time=True
     )  # from the start, so lines are learned
     steps = [s for s in steps if args.start <= s["time"][:10] <= args.end]
     views = {view_of(args.camera, s["time"]) for s in steps}

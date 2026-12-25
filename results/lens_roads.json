@@ -1,0 +1,79 @@
+{
+ "model": "lens_roads",
+ "eval_set": "eval_v2",
+ "commit": "82c38fb",
+ "pixel_cut": 0.45,
+ "val": {
+  "pictures": 147,
+  "iou": 0.9116345597472945,
+  "f1": 0.9537749305681171,
+  "iou_ci": [
+   0.90009670493273,
+   0.921649842906315
+  ]
+ },
+ "webcoos": {
+  "pictures": 35,
+  "iou": 0.27364435166834006,
+  "f1": 0.4297029250118289,
+  "iou_ci": [
+   0.19404508160944173,
+   0.3605636269834568
+  ]
+ },
+ "ms_per_picture": 19.7,
+ "tune_alone": {
+  "pictures": 96,
+  "not_sure_left_out": 6,
+  "water": 23,
+  "days": 33,
+  "cut": 0.057626646012067795,
+  "recall": 0.8695652173913043,
+  "recall_ci": [
+   0.7241379310344828,
+   1.0
+  ],
+  "false_alarm": 0.1095890410958904,
+  "false_alarm_ci": [
+   0.03333333333333333,
+   0.20270759890325107
+  ],
+  "auroc": 0.9356759976176295,
+  "auroc_ci": [
+   0.8472664394546913,
+   0.9927327235772357
+  ],
+  "recall_night": 1.0,
+  "false_alarm_night": 0.0,
+  "false_alarm_wet": 0.2,
+  "false_alarm_puddle": 0.2,
+  "false_alarm_dry": 0.0
+ },
+ "tune_compared": {
+  "pictures": 96,
+  "not_sure_left_out": 6,
+  "water": 23,
+  "days": 33,
+  "cut": 0.059734150767326355,
+  "recall": 0.8695652173913043,
+  "recall_ci": [
+   0.7241379310344828,
+   1.0
+  ],
+  "false_alarm": 0.0821917808219178,
+  "false_alarm_ci": [
+   0.014079616588419407,
+   0.16483799705449187
+  ],
+  "auroc": 0.9386539606908875,
+  "auroc_ci": [
+   0.8502729885057471,
+   0.9951105930176949
+  ],
+  "recall_night": 1.0,
+  "false_alarm_night": 0.0,
+  "false_alarm_wet": 0.2,
+  "false_alarm_puddle": 0.14285714285714285,
+  "false_alarm_dry": 0.0
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "commit": "82c38fb",
+ "still_wrong": {
+  "dry ground": {
+   "kind": "false alarm",
+   "single_picture": 20,
+   "alert_level": 2,
+   "alert_level_by_time": 2
+  },
+  "shallow water missed": {
+   "kind": "missed",
+   "single_picture": 8,
+   "alert_level": 2,
+   "alert_level_by_time": 2
+  },
+  "passable puddle": {
+   "kind": "false alarm",
+   "single_picture": 12,
+   "alert_level": 2,
+   "alert_level_by_time": 2
+  },
+  "glare": {
+   "kind": "false alarm",
+   "single_picture": 8,
+   "alert_level": 0,
+   "alert_level_by_time": 0
+  },
+  "lens": {
+   "kind": "false alarm",
+   "single_picture": 1,
+   "alert_level": 0,
+   "alert_level_by_time": 0
+  }
+ }
+}

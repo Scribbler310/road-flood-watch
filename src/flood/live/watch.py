@@ -8,6 +8,8 @@ import numpy as np
 
 from flood.live import look
 from flood.live.state import Camera
+from flood.live.usual import SMALL, Usual
+from flood.segment import resize
 from flood.tinycam import sun_elevation
 from flood.views import outlines
 
@@ -22,6 +24,7 @@ class Watch:
         self.info = info
         self.state = Camera()
         self.reference: dict[bool, np.ndarray] = {}  # water map of the clear road, by night or not
+        self.usual = Usual()
         self.view: np.ndarray | None = None  # small daytime picture, to notice a moved camera
         self.sharp = {False: deque(maxlen=100), True: deque(maxlen=100)}
         self.trusted = self.moved = 0
@@ -31,11 +34,14 @@ class Watch:
     def night(self, time: dt.datetime) -> bool:
         return sun_elevation(time, self.info["lat"], self.info["lon"]) < 0
 
-    def score(self, water: np.ndarray, night: bool) -> float:
-        """Mean chance of water on the wettest road in view, minus what the clear picture already showed."""
-        ref = self.reference.get(night)
-        if ref is not None:
-            water = np.clip(water - ref, 0, 1)
+    def score(self, water: np.ndarray, night: bool, usual: np.ndarray | None = None) -> float:
+        """Mean chance of water on the wettest road in view, minus what the clear picture already showed.
+
+        usual: what is normal at this time of day. The larger of the two is taken off.
+        """
+        refs = [r for r in (self.reference.get(night), usual) if r is not None]
+        if refs:
+            water = np.clip(water - np.maximum.reduce(refs), 0, 1)
         return max(float(water[m].mean()) for m in outlines(self.info["road"], *water.shape) if m.any())
 
     def look(self, im, water: np.ndarray, time: dt.datetime, crossing: str | None, rain_mm: float | None) -> dict:
@@ -52,11 +58,15 @@ class Watch:
             why = "camera moved, needs a new road outline"
         had = night in self.reference
         clear_outside = crossing != "closed" and rain_mm is not None and rain_mm < DRY_MM
-        score = None if why else self.score(water, night)
-        state = self.state.see(score, trusted_clear=clear_outside)
+        raw = None if why else self.score(water, night)
+        usual = self.usual.at(time)
+        score = raw if raw is None or usual is None else self.score(water, night, resize(usual, *water.shape))
+        state = self.state.see(score, trusted_clear=clear_outside, some_score=raw)
+        if clear_outside and raw is not None and state != "water" and raw < REFERENCE_MAX:
+            self.usual.learn(time, resize(water, *SMALL))
         if score is not None:
             self.sharp[night].append(look.sharpness(gray))
-            if clear_outside and state != "water" and score < REFERENCE_MAX:
+            if clear_outside and state != "water" and raw < REFERENCE_MAX:
                 self.trusted += 1
             else:
                 self.trusted = 0
@@ -66,7 +76,7 @@ class Watch:
                 if not night:
                     self.view = gray
         return {
-            "score": score, "cut": self.state.cut, "state": state, "note": why or "", "night": night,
+            "score": score, "raw": raw, "cut": self.state.cut, "state": state, "note": why or "", "night": night,
             "had_reference": had, "crossing": crossing, "rain_mm": rain_mm,
         }  # fmt: skip
 

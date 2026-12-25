@@ -35,3 +35,5 @@ All thresholds come from the tuning cameras. "Compared" setups subtract what the
 - Not done from the original brief: gauge ranking loss and its scores (made optional in the approved plan), V-FloodNet (academic use only), road outlines from vehicle tracks (outlines are drawn by hand).
 
 Speed: about 21 ms a picture for our model, about 3 s for the vision-language model.
+
+Phase 4 adds the causes of mistakes (results/error_analysis.md), roads without water (results/caltrans.json), recordings (results/recordings.json) and river gauges (results/gauge.json). README.md has the overview.

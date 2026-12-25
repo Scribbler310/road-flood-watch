@@ -1,6 +1,6 @@
 {
  "eval_set": "eval_v2",
- "commit": "86a9507",
+ "commit": "82c38fb",
  "rules": {
   "up": 3,
   "down": 5,
@@ -285,6 +285,154 @@
   }
  },
  "check cameras learn=True": {
+  "water": 4,
+  "clear": 54,
+  "alert": {
+   "on_water": 2,
+   "on_clear": 5,
+   "recall_ci": [
+    0.0,
+    0.6666666666666666
+   ],
+   "false_ci": [
+    0.0,
+    0.1896756978653529
+   ]
+  },
+  "some_or_alert": {
+   "on_water": 4,
+   "on_clear": 5,
+   "recall_ci": [
+    1.0,
+    1.0
+   ],
+   "false_ci": [
+    0.0,
+    0.1896756978653529
+   ]
+  }
+ },
+ "TIMESTAMP learn=True by_time": {
+  "use": "used to choose the alert line",
+  "against_dataset_label": {
+   "hours": 270.6,
+   "flood_events": 21,
+   "found": 17,
+   "alerts": 40,
+   "false_alerts": 15,
+   "false_per_week": 9.3,
+   "not_sure": 13
+  },
+  "against_our_labels": {
+   "water": 19,
+   "clear": 8,
+   "alert": {
+    "on_water": 13,
+    "on_clear": 2,
+    "recall_ci": [
+     0.4666666666666667,
+     0.9285714285714286
+    ],
+    "false_ci": [
+     0.0,
+     0.6
+    ]
+   },
+   "some_or_alert": {
+    "on_water": 19,
+    "on_clear": 6,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "false_ci": [
+     0.4,
+     1.0
+    ]
+   }
+  }
+ },
+ "CAM_CB_03 learn=True by_time": {
+  "use": "check",
+  "against_dataset_label": {
+   "hours": 163.4,
+   "flood_events": 6,
+   "found": 1,
+   "alerts": 1,
+   "false_alerts": 0,
+   "false_per_week": 0.0,
+   "not_sure": 3
+  },
+  "against_our_labels": {
+   "water": 1,
+   "clear": 30,
+   "alert": {
+    "on_water": 0,
+    "on_clear": 1,
+    "recall_ci": [
+     0.0,
+     0.0
+    ],
+    "false_ci": [
+     0.0,
+     0.0967741935483871
+    ]
+   },
+   "some_or_alert": {
+    "on_water": 1,
+    "on_clear": 1,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "false_ci": [
+     0.0,
+     0.0967741935483871
+    ]
+   }
+  }
+ },
+ "CAM_BF_01 learn=True by_time": {
+  "use": "check",
+  "against_dataset_label": {
+   "hours": 112.9,
+   "flood_events": 4,
+   "found": 2,
+   "alerts": 5,
+   "false_alerts": 2,
+   "false_per_week": 3.0,
+   "not_sure": 0
+  },
+  "against_our_labels": {
+   "water": 3,
+   "clear": 24,
+   "alert": {
+    "on_water": 2,
+    "on_clear": 4,
+    "recall_ci": [
+     0.6666666666666666,
+     0.6666666666666666
+    ],
+    "false_ci": [
+     0.0,
+     0.34782608695652173
+    ]
+   },
+   "some_or_alert": {
+    "on_water": 3,
+    "on_clear": 4,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "false_ci": [
+     0.0,
+     0.34782608695652173
+    ]
+   }
+  }
+ },
+ "check cameras learn=True by_time": {
   "water": 4,
   "clear": 54,
   "alert": {

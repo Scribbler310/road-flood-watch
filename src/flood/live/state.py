@@ -65,15 +65,16 @@ class Camera:
     def state(self) -> str:
         return "water" if self.alert.on else "some water" if self.some.on else "clear"
 
-    def see(self, score: float | None, trusted_clear: bool = False) -> str:
+    def see(self, score: float | None, trusted_clear: bool = False, some_score: float | None = None) -> str:
         """Take the next score, None when the road cannot be seen. Returns clear, some water, water or not sure.
 
         trusted_clear: something other than the camera says the road is clear (no rain, crossing not closed).
-        Only then does the score teach the camera what clear looks like, so a slow flood cannot become normal.
+        some_score: used for "some water" when it differs, because less was taken off it (see usual.py).
+        Only a trusted clear score may teach the camera what clear looks like, so a slow flood cannot become normal.
         """
         if score is None:  # keeps an alert open, but never starts or ends one
             return "water" if self.alert.on else "not sure"
-        self.some.see(score, self.some.line(self.clear))
+        self.some.see(score if some_score is None else some_score, self.some.line(self.clear))
         self.alert.see(score, self.alert.line(self.clear))
         if trusted_clear and not self.alert.on:
             self.clear.append(score)

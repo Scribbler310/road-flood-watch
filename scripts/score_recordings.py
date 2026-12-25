@@ -38,24 +38,24 @@ if __name__ == "__main__":
     with open("labels/eval_v2.csv", encoding="utf8", newline="") as f:
         labels = {(r["camera"], r["time_utc"][:16]): r for r in csv.DictReader(f) if r["output"] != "not sure"}
     out = {"eval_set": Path("labels/VERSION").read_text().strip(), "commit": commit(), "rules": vars(Rules())}
-    for learn in (False, True):
+    for learn, by_time in ((False, False), (True, False), (True, True)):
         every = {}
         for cam, use in CAMERAS.items():
             todo = rows(cam)
-            steps = play(cam, todo, facts(cam, todo), Rules(), learn)
+            steps = play(cam, todo, facts(cam, todo), Rules(), learn, by_time)
             every[cam] = [
                 {"state": s["state"], "water": r["output"] == "water", "day": cam + s["time"][:10]}
                 for s in steps
                 if (r := labels.get((cam, s["time"][:16])))
             ]
             e = {k: v for k, v in events(steps).items() if k not in ("missed", "false")}
-            out[f"{cam} learn={learn}"] = {
+            out[f"{cam} learn={learn}{' by_time' if by_time else ''}"] = {
                 "use": use,
                 "against_dataset_label": e,
                 "against_our_labels": part(every[cam]),
             }
         check = every["CAM_CB_03"] + every["CAM_BF_01"]
-        out[f"check cameras learn={learn}"] = part(check)
+        out[f"check cameras learn={learn}{' by_time' if by_time else ''}"] = part(check)
     Path("results/recordings.json").write_text(json.dumps(out, indent=1) + "\n")
     for k, v in out.items():
         if "learn" in k:

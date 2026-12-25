@@ -35,3 +35,7 @@ TinyCamML pictures can show people and number plates. They stay in data/, which 
 ## Caltrans road pictures (from 2026-12-24)
 
 60 cameras in six districts, one picture each every 40 minutes, up to 24 rounds. Stored in `data/caltrans/` only, never committed or published. Meant as dry and wet roads for training. No water masks. Each picture must be checked by eye before it counts as "no water". Checked up to 04:30 UTC on 2026-12-25 (DECISIONS 29).
+
+## USGS river cameras (2026-12-25)
+
+232 midday pictures from 10 cameras, September to December 2026, with gauge heights from the same service. Kept in `data/hivis/`, not in git. Five pictures are in `tests/frames/` and three of them, with water marked, in `docs/img/`. The river views used show no people. Credit: U.S. Geological Survey. Without a key, USGS allows 1,000 requests an hour per address.
