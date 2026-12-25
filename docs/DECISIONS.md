@@ -41,3 +41,14 @@
 20. **60 more locked pictures for eval_v2,** chosen before any model is scored on that camera. Only pictures the dataset calls flooded, one per day in turn (`scripts/choose_extra.py`). The labeller knows this, which could nudge answers towards water. The rules in LABELS.md are unchanged.
 21. **eval_v2 not frozen yet: labels clash on near-identical pictures.** Of 87 pairs of locked pictures taken within 30 minutes, 14 had different outputs. Some show real change, but others look the same. The 20 repeats had missed this (20 of 20 matched). Cause: the rules did not say whether water in the parking bays counts as water in the lane. Fix: a clearer rule, then a second look at those pictures and every locked "part" picture, in time order (`scripts/choose_review.py`). No model has been scored on this camera, so this cannot favour one.
 22. **eval_v2 frozen with 267 pictures** after the second look: 38 with water in the locked set, up from 18. Clashing pairs fell from 14 to 6 of 87. See EVAL_V2.md.
+
+## Phase 2 (started 2026-12-24)
+
+23. **Backbone: DINOv2 base with registers** (Apache 2.0, no sign-up). DINOv3, SAM 3 and SAM 3.1 are gated on Hugging Face (checked 2026-12-24) and would need an access request by the user. The V-FloodNet weights are skipped: academic use only and an older design. The off-the-shelf comparisons are CLIPSeg, Grounding DINO with SAM 2.1, and EoMT trained on ADE20K.
+24. **Road outlines are drawn by hand, one per camera view** (`config/views.json`). The cameras were moved: the locked one has two views and the timestamp camera three. On the locked camera the outline is the driving lane without the parking bays, to match the label rule.
+25. **One clear picture per view, by day and by night where there is one.** Chosen by eye from pictures outside the test set, as an operator would when installing a camera. TIMESTAMP/B has none, because water stayed on its side street.
+26. **Water score:** mean chance of water over the road outline, minus what the clear picture already showed at the same place.
+27. **Thresholds come from the tuning cameras only:** recall minus false alarm rate, lower threshold on a tie. "Not sure" labels are left out and counted. Intervals redraw whole camera-days.
+28. **The locked camera is scored once, at the end of Phase 2,** with every table row fixed first. Until then `predict.py` and `ask_all.py` are run on `tune` only.
+29. **7 of 60 Caltrans views are left out** of the "no water" training pictures: water in sight, no road, or no video. Checked by eye on four pictures per camera, daytime only so far. The night pictures need the same check before use.
+30. **Second check uses vision models already in Ollama.** An answer that cannot be read counts as "not sure", never as clear.

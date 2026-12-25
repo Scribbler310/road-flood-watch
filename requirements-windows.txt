@@ -81,6 +81,7 @@ numpy==2.5.5
     # via
     #   opencv-python
     #   road-flood-watch
+    #   scipy
     #   torchvision
     #   transformers
 opencv-python==5.1.0.95
@@ -140,6 +141,8 @@ rocm-sdk-libraries==10.2.0 ; sys_platform == 'win32'
 ruff==0.17.8
 safetensors==0.8.0
     # via transformers
+scipy==1.18.1
+    # via road-flood-watch
 setuptools==84.2.1 ; sys_platform == 'linux' or sys_platform == 'win32'
     # via torch
 shellingham==1.5.4
