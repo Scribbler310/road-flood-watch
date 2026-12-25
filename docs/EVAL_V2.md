@@ -5,7 +5,7 @@
 **What changed from eval_v1**
 1. 60 more pictures from the locked camera, all ones the dataset calls flooded, spread over 22 dates.
 2. A clearer rule: water only in the parking bays is a puddle. Water in the driving lane counts as water on the road.
-3. A second look at 34 locked pictures under that rule. 10 labels changed, and 8 of those changed the output. `origin` in the file shows which round each label came from.
+3. A second look at 34 locked pictures under that rule. 9 labels changed, and 8 of those changed the output. `origin` in the file shows which round each label came from.
 
 | Set | Pictures | Road clear | Water on the road | Not sure |
 | --- | --- | --- | --- | --- |
