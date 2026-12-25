@@ -141,8 +141,8 @@ class Trained:
 
     @torch.inference_mode()
     def __call__(self, im):
-        with torch.autocast(DEV, torch.bfloat16):
-            y = self.net(tensor(im)[None].to(DEV))
+        with torch.autocast(DEV, torch.bfloat16, enabled=DEV == "cuda"):
+            y = self.net(tensor(im)[None].to(DEV))  # 16 bits is slower on a CPU
         return y[0].float().sigmoid().cpu().numpy()
 
 

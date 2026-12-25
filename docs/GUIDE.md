@@ -310,3 +310,21 @@ FAILED: the first version left out the flooded picture in the opening, because t
 | A camera says "camera moved" | its view changed | draw it again with `scripts/outline.py`, then restart the monitor |
 | `results/locked.json exists` | the locked camera was already scored | intended. Use new pictures for a new blind test |
 | `libGL.so.1` missing on Linux | OpenCV needs it | `apt-get install libgl1 libglib2.0-0` |
+
+## Try-the-model page (2026-12-25)
+
+**What and why:** a page where anyone can add a road picture and see the water marked, without a camera or a graphics card. Built and tested locally. Not published yet.
+
+```bash
+.venv/Scripts/python -m venv space/.venv
+space/.venv/Scripts/python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
+space/.venv/Scripts/python -m pip install -r space/requirements.txt gradio==6.34.0
+.venv/Scripts/python scripts/make_space.py            # collects the files in runs/space, publishes nothing
+cd runs/space && ../../space/.venv/Scripts/python app.py   # http://127.0.0.1:7860
+```
+
+**Verify:** the 10:18 street sample shows 83% water and the 10:00 one less than 1%. With the time limit cut to 6 seconds in a copy, an uploaded picture and its result were gone 12 seconds later and the samples still worked.
+
+FAILED: the first processor timing ran past its 100 second limit. The model used 16-bit numbers there, which this processor handles slowly. Fixed by using 16 bits on a graphics card only.
+
+**Not tested:** ZeroGPU itself, which only exists on Hugging Face.
