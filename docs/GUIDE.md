@@ -94,3 +94,44 @@ FAILED: the 20 repeats suggested steady labels, but 14 of 87 pairs taken within 
 **Concept:** repeats test memory as well as judgement. Comparing pictures taken minutes apart is a harder test of whether a rule is clear.
 
 **Verify:** `sha256sum labels/eval_v2.csv` matches the value in EVAL_V2.md.
+
+## Phase 2: models and scoring (from 2026-12-24)
+
+**What and why:** find water in a picture, measure it on the road, compare with a clear picture of the same place, and score every model the same way. Only the tuning cameras are used until the end.
+
+**Commands** (project folder, `export PYTHONPATH=src`):
+
+```bash
+.venv/Scripts/python -m pip install scipy==1.18.1          # needed by the EoMT model
+.venv/Scripts/python scripts/predict.py clipseg tune val webcoos    # also: scene, grounded
+export HF_HUB_OFFLINE=1                                     # model files are cached by now
+.venv/Scripts/python scripts/train.py masks_only --roads 0          # about 4 minutes
+.venv/Scripts/python scripts/train.py with_roads --roads 0.33
+.venv/Scripts/python scripts/predict.py runs/masks_only/weights.pt tune val webcoos --name masks_only
+.venv/Scripts/python scripts/evaluate.py clipseg scene grounded masks_only with_roads
+.venv/Scripts/python scripts/ask_all.py qwen3.5:9b tune --pair      # Ollama must be running, about 3 s a picture
+.venv/Scripts/python scripts/evaluate_ask.py masks_only
+```
+
+**Files**
+- `config/views.json`: road outlines and clear pictures for each camera view.
+- `src/flood/segment.py`: the water models. `ask.py`: the vision-language question. `metrics.py`: the scores. `data.py`: which picture is used for what.
+- `runs/`: weights, water maps and answers (not in git). `results/`: the scores (in git).
+
+FAILED: `ImportError: EomtLoss requires the scipy library`. Fix: installed and locked scipy.
+
+FAILED: training stopped at step 10 with "429 Too Many Requests" and "Set trust_remote_code=True". Cause: in this transformers version, `net.train()` makes a web request each time, and Hugging Face limited it. Trusting remote code was not needed. Fix: no train/eval switching, since this model has no dropout or batch norm, and `HF_HUB_OFFLINE=1`.
+
+FAILED: one metrics test had a wrong expected value. The code was right. Fixed the test.
+
+**Verify:** `.venv/Scripts/python -m pytest` passes, and `evaluate.py masks_only` prints val IoU near 0.91.
+
+**Concepts**
+- *IoU:* water pixels both agree on, divided by pixels either one calls water. 1 is a perfect outline.
+- *F1:* the same idea, but agreed pixels count double, so it is always a bit higher than IoU.
+- *AUROC:* the chance that a random flooded picture scores above a random clear one. 0.5 is a coin flip. It needs no threshold.
+- *Domain shift:* the training photos are sharp and full of water. Road cameras are small, dark and mostly show no water. So training blurs, shrinks and darkens the photos.
+- *Zero-shot:* using a ready-made model with only words as instructions, without training it.
+- *Bootstrap by day:* redraw whole camera-days many times and see how much the score moves. Pictures from one day look alike, so counting them one by one would make the result look more certain than it is.
+
+**Note on val:** the val pictures are drawn from the same public sets as the training ones, so val IoU flatters the model. WebCOOS (35 pictures, one fixed road camera, one day) is harder: its outlines leave out shiny wet asphalt.
