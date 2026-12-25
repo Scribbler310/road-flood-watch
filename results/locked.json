@@ -1,0 +1,379 @@
+{
+ "eval_set": "eval_v2",
+ "commit": "d4098ce",
+ "main": "masks_only",
+ "scores": {
+  "masks_only alone": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.07129466906189919,
+   "recall": 0.9736842105263158,
+   "recall_ci": [
+    0.9047619047619048,
+    1.0
+   ],
+   "false_alarm": 0.288,
+   "false_alarm_ci": [
+    0.1595744680851064,
+    0.43182272727272725
+   ],
+   "auroc": 0.9774736842105263,
+   "auroc_ci": [
+    0.925322972972973,
+    0.998999628630231
+   ],
+   "recall_night": 1.0,
+   "false_alarm_night": 0.3333333333333333,
+   "false_alarm_wet": 0.2972972972972973,
+   "false_alarm_puddle": 0.29310344827586204,
+   "false_alarm_dry": 0.26666666666666666
+  },
+  "masks_only compared": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.07387008517980576,
+   "recall": 0.9736842105263158,
+   "recall_ci": [
+    0.9047619047619048,
+    1.0
+   ],
+   "false_alarm": 0.208,
+   "false_alarm_ci": [
+    0.08694796302636083,
+    0.35002192982456126
+   ],
+   "auroc": 0.9795789473684211,
+   "auroc_ci": [
+    0.935696374512164,
+    0.998759450077446
+   ],
+   "recall_night": 1.0,
+   "false_alarm_night": 0.17647058823529413,
+   "false_alarm_wet": 0.21621621621621623,
+   "false_alarm_puddle": 0.25862068965517243,
+   "false_alarm_dry": 0.1
+  },
+  "clipseg alone": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.4014229029417038,
+   "recall": 0.631578947368421,
+   "recall_ci": [
+    0.3870347394540943,
+    0.8889880952380946
+   ],
+   "false_alarm": 0.632,
+   "false_alarm_ci": [
+    0.4834381528067914,
+    0.790132275132275
+   ],
+   "auroc": 0.5376842105263158,
+   "auroc_ci": [
+    0.37256607615792064,
+    0.7127502166063234
+   ],
+   "recall_night": 0.26666666666666666,
+   "false_alarm_night": 0.29411764705882354,
+   "false_alarm_wet": 0.5945945945945946,
+   "false_alarm_puddle": 0.7068965517241379,
+   "false_alarm_dry": 0.5333333333333333
+  },
+  "clipseg compared": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.15663105994462967,
+   "recall": 0.10526315789473684,
+   "recall_ci": [
+    0.026298920377867747,
+    0.2222222222222222
+   ],
+   "false_alarm": 0.248,
+   "false_alarm_ci": [
+    0.12387617032191868,
+    0.38597488038277505
+   ],
+   "auroc": 0.43726315789473685,
+   "auroc_ci": [
+    0.27003867936270853,
+    0.6117950213821868
+   ],
+   "recall_night": 0.26666666666666666,
+   "false_alarm_night": 0.13725490196078433,
+   "false_alarm_wet": 0.1891891891891892,
+   "false_alarm_puddle": 0.3275862068965517,
+   "false_alarm_dry": 0.16666666666666666
+  },
+  "scene alone": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 9.477529238210991e-05,
+   "recall": 0.5263157894736842,
+   "recall_ci": [
+    0.23076923076923078,
+    0.7692307692307693
+   ],
+   "false_alarm": 0.056,
+   "false_alarm_ci": [
+    0.0,
+    0.11394219140530507
+   ],
+   "auroc": 0.7378947368421053,
+   "auroc_ci": [
+    0.5492045454545454,
+    0.8742140277509874
+   ],
+   "recall_night": 0.4,
+   "false_alarm_night": 0.11764705882352941,
+   "false_alarm_wet": 0.0,
+   "false_alarm_puddle": 0.1206896551724138,
+   "false_alarm_dry": 0.0
+  },
+  "scene compared": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 9.477529238210991e-05,
+   "recall": 0.5263157894736842,
+   "recall_ci": [
+    0.23076923076923078,
+    0.7692307692307693
+   ],
+   "false_alarm": 0.056,
+   "false_alarm_ci": [
+    0.0,
+    0.11394219140530507
+   ],
+   "auroc": 0.7378947368421053,
+   "auroc_ci": [
+    0.5492045454545454,
+    0.8742140277509874
+   ],
+   "recall_night": 0.4,
+   "false_alarm_night": 0.11764705882352941,
+   "false_alarm_wet": 0.0,
+   "false_alarm_puddle": 0.1206896551724138,
+   "false_alarm_dry": 0.0
+  },
+  "grounded alone": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.36760029196739197,
+   "recall": 0.9736842105263158,
+   "recall_ci": [
+    0.926806684733514,
+    1.0
+   ],
+   "false_alarm": 0.984,
+   "false_alarm_ci": [
+    0.96,
+    1.0
+   ],
+   "auroc": 0.7402105263157894,
+   "auroc_ci": [
+    0.5375431484636948,
+    0.8941167222446057
+   ],
+   "recall_night": 0.9333333333333333,
+   "false_alarm_night": 1.0,
+   "false_alarm_wet": 0.972972972972973,
+   "false_alarm_puddle": 1.0,
+   "false_alarm_dry": 0.9666666666666667
+  },
+  "grounded compared": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.32199759781360626,
+   "recall": 0.0,
+   "recall_ci": [
+    0.0,
+    0.0
+   ],
+   "false_alarm": 0.0,
+   "false_alarm_ci": [
+    0.0,
+    0.0
+   ],
+   "auroc": 0.752421052631579,
+   "auroc_ci": [
+    0.5912708333333334,
+    0.8791019900497512
+   ],
+   "recall_night": 0.0,
+   "false_alarm_night": 0.0,
+   "false_alarm_wet": 0.0,
+   "false_alarm_puddle": 0.0,
+   "false_alarm_dry": 0.0
+  },
+  "with_roads alone": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.05040842294692993,
+   "recall": 0.9473684210526315,
+   "recall_ci": [
+    0.84,
+    1.0
+   ],
+   "false_alarm": 0.072,
+   "false_alarm_ci": [
+    0.0,
+    0.1946958902054897
+   ],
+   "auroc": 0.9913684210526316,
+   "auroc_ci": [
+    0.9625750377073907,
+    1.0
+   ],
+   "recall_night": 0.9333333333333333,
+   "false_alarm_night": 0.0196078431372549,
+   "false_alarm_wet": 0.10810810810810811,
+   "false_alarm_puddle": 0.06896551724137931,
+   "false_alarm_dry": 0.03333333333333333
+  },
+  "with_roads compared": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.05022789351642132,
+   "recall": 0.9473684210526315,
+   "recall_ci": [
+    0.84,
+    1.0
+   ],
+   "false_alarm": 0.072,
+   "false_alarm_ci": [
+    0.0,
+    0.1946958902054897
+   ],
+   "auroc": 0.9913684210526316,
+   "auroc_ci": [
+    0.9625750377073907,
+    1.0
+   ],
+   "recall_night": 0.9333333333333333,
+   "false_alarm_night": 0.0196078431372549,
+   "false_alarm_wet": 0.10810810810810811,
+   "false_alarm_puddle": 0.06896551724137931,
+   "false_alarm_dry": 0.03333333333333333
+  },
+  "night_roads alone": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.08530354127287865,
+   "recall": 0.9210526315789473,
+   "recall_ci": [
+    0.75,
+    1.0
+   ],
+   "false_alarm": 0.088,
+   "false_alarm_ci": [
+    0.012321127946127946,
+    0.21188694554633958
+   ],
+   "auroc": 0.9675789473684211,
+   "auroc_ci": [
+    0.906756925632095,
+    0.9981870306720809
+   ],
+   "recall_night": 0.9333333333333333,
+   "false_alarm_night": 0.0196078431372549,
+   "false_alarm_wet": 0.13513513513513514,
+   "false_alarm_puddle": 0.08620689655172414,
+   "false_alarm_dry": 0.03333333333333333
+  },
+  "night_roads compared": {
+   "pictures": 163,
+   "not_sure_left_out": 2,
+   "water": 38,
+   "days": 29,
+   "cut": 0.08146502450108528,
+   "recall": 0.9210526315789473,
+   "recall_ci": [
+    0.75,
+    1.0
+   ],
+   "false_alarm": 0.088,
+   "false_alarm_ci": [
+    0.012321127946127946,
+    0.21188694554633958
+   ],
+   "auroc": 0.968,
+   "auroc_ci": [
+    0.9090199541773231,
+    0.9981870306720809
+   ],
+   "recall_night": 0.9333333333333333,
+   "false_alarm_night": 0.0196078431372549,
+   "false_alarm_wet": 0.13513513513513514,
+   "false_alarm_puddle": 0.08620689655172414,
+   "false_alarm_dry": 0.03333333333333333
+  },
+  "gemma4-12b_alone alone": {
+   "pictures": 163,
+   "water": 38,
+   "days": 29,
+   "recall": 0.6052631578947368,
+   "recall_ci": [
+    0.3946898496240602,
+    0.7941365007541477
+   ],
+   "false_alarm": 0.104,
+   "false_alarm_ci": [
+    0.027954545454545454,
+    0.21603478260869546
+   ],
+   "auroc": 0.7506315789473684,
+   "not_sure_on_water": 0.0,
+   "not_sure_on_clear": 0.0,
+   "missed": 0.39473684210526316,
+   "recall_night": 0.3333333333333333,
+   "false_alarm_night": 0.0392156862745098,
+   "false_alarm_dry": 0.0,
+   "false_alarm_wet": 0.24324324324324326,
+   "false_alarm_puddle": 0.06896551724137931
+  },
+  "masks_only + gemma4-12b_alone": {
+   "pictures": 163,
+   "water": 38,
+   "days": 29,
+   "recall": 0.5526315789473685,
+   "recall_ci": [
+    0.35,
+    0.7428754578754578
+   ],
+   "false_alarm": 0.048,
+   "false_alarm_ci": [
+    0.0,
+    0.1538793103448274
+   ],
+   "auroc": 0.7523157894736842,
+   "not_sure_on_water": 0.0,
+   "not_sure_on_clear": 0.0,
+   "missed": 0.4473684210526316,
+   "recall_night": 0.3333333333333333,
+   "false_alarm_night": 0.0,
+   "false_alarm_dry": 0.0,
+   "false_alarm_wet": 0.10810810810810811,
+   "false_alarm_puddle": 0.034482758620689655
+  }
+ }
+}

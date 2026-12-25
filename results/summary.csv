@@ -1,0 +1,19 @@
+setup,part,eval_set,commit,pictures,not_sure_left_out,water,days,cut,recall,false_alarm,auroc,recall_night,false_alarm_night,false_alarm_wet,false_alarm_puddle,false_alarm_dry,not_sure_on_water,not_sure_on_clear,missed
+masks_only compared,locked,eval_v2,d4098ce,163,2,38,29,0.0739,0.9737,0.208,0.9796,1.0,0.1765,0.2162,0.2586,0.1,,,
+masks_only compared,tune,eval_v2,d4098ce,96,6,23,33,0.0739,0.9565,0.0822,0.9595,1.0,0.0,0.2,0.1429,0.0,,,
+masks_only alone,locked,eval_v2,d4098ce,163,2,38,29,0.0713,0.9737,0.288,0.9775,1.0,0.3333,0.2973,0.2931,0.2667,,,
+masks_only alone,tune,eval_v2,d4098ce,96,6,23,33,0.0713,0.9565,0.1233,0.9541,1.0,0.0,0.2,0.2286,0.0,,,
+with_roads compared,locked,eval_v2,d4098ce,163,2,38,29,0.0502,0.9474,0.072,0.9914,0.9333,0.0196,0.1081,0.069,0.0333,,,
+with_roads compared,tune,eval_v2,d4098ce,96,6,23,33,0.0502,0.7826,0.0411,0.9232,0.75,0.0,0.0,0.0857,0.0,,,
+night_roads compared,locked,eval_v2,d4098ce,163,2,38,29,0.0815,0.9211,0.088,0.968,0.9333,0.0196,0.1351,0.0862,0.0333,,,
+night_roads compared,tune,eval_v2,d4098ce,96,6,23,33,0.0815,0.7826,0.0137,0.9261,0.75,0.0,0.0,0.0286,0.0,,,
+masks_only + gemma4-12b_alone,locked,eval_v2,d4098ce,163,,38,29,,0.5526,0.048,0.7523,0.3333,0.0,0.1081,0.0345,0.0,0.0,0.0,0.4474
+masks_only + gemma4-12b_alone,tune,eval_v2,d4098ce,96,,23,33,,0.9565,0.0822,0.9372,1.0,0.0,0.2,0.1429,0.0,0.0,0.0,0.0435
+gemma4-12b_alone alone,locked,eval_v2,d4098ce,163,,38,29,,0.6053,0.104,0.7506,0.3333,0.0392,0.2432,0.069,0.0,0.0,0.0,0.3947
+gemma4-12b_alone alone,tune,eval_v2,d4098ce,96,,23,33,,1.0,0.3151,0.8425,1.0,0.2222,0.8,0.5429,0.0,0.0,0.0,0.0
+clipseg compared,locked,eval_v2,d4098ce,163,2,38,29,0.1566,0.1053,0.248,0.4373,0.2667,0.1373,0.1892,0.3276,0.1667,,,
+clipseg compared,tune,eval_v2,d4098ce,96,6,23,33,0.1566,0.8261,0.0685,0.8987,0.0,0.0,0.2,0.1143,0.0,,,
+scene compared,locked,eval_v2,d4098ce,163,2,38,29,0.0001,0.5263,0.056,0.7379,0.4,0.1176,0.0,0.1207,0.0,,,
+scene compared,tune,eval_v2,d4098ce,96,6,23,33,0.0001,0.3478,0.0274,0.6224,0.5,0.0,0.0,0.0571,0.0,,,
+grounded compared,locked,eval_v2,d4098ce,163,2,38,29,0.322,0.0,0.0,0.7524,0.0,0.0,0.0,0.0,0.0,,,
+grounded compared,tune,eval_v2,d4098ce,96,6,23,33,0.322,0.3913,0.0274,0.682,0.75,0.0,0.2,0.0286,0.0,,,

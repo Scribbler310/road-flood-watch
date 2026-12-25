@@ -135,3 +135,25 @@ FAILED: one metrics test had a wrong expected value. The code was right. Fixed t
 - *Bootstrap by day:* redraw whole camera-days many times and see how much the score moves. Pictures from one day look alike, so counting them one by one would make the result look more certain than it is.
 
 **Note on val:** the val pictures are drawn from the same public sets as the training ones, so val IoU flatters the model. WebCOOS (35 pictures, one fixed road camera, one day) is harder: its outlines leave out shiny wet asphalt.
+
+### Night roads, final setup and the locked camera (2026-12-24)
+
+```bash
+.venv/Scripts/python scripts/train.py night_roads --steps 1200 --roads 0.15
+.venv/Scripts/python scripts/predict.py runs/night_roads/weights.pt tune val webcoos --name night_roads
+.venv/Scripts/python scripts/evaluate.py masks_only with_roads night_roads
+.venv/Scripts/python scripts/evaluate_ask.py masks_only
+# Rehearsal: must print "rehearsal matches the tuning results"
+.venv/Scripts/python scripts/score_locked.py masks_only --runs clipseg scene grounded with_roads night_roads --asks gemma4-12b_alone
+# Then once only, after committing the decision: predict.py <model> locked for each, ask_all.py gemma4:12b locked,
+# and the rehearsal command with --final
+.venv/Scripts/python scripts/summary.py          # table and results/summary.csv
+```
+
+Results and limits: RESULTS.md. Choices: DECISIONS 29 to 34.
+
+**Verify:** running with `--final` again refuses, because `results/locked.json` exists.
+
+**Concept, locked test:** the setup is written down and committed first, then scored once. If another row looks better afterwards, switching to it would turn the test into more tuning.
+
+**Concept, threshold shift:** a model can rank pictures well on a new camera (high AUROC) while a fixed cut gives too many alarms, because each camera has its own usual score.
