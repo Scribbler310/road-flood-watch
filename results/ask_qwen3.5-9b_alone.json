@@ -1,0 +1,56 @@
+{
+ "model": "ask_qwen3.5-9b_alone",
+ "eval_set": "eval_v2",
+ "commit": "ae85059",
+ "ms_per_picture": 2870.0,
+ "first_stage": "masks_only",
+ "cut": 0.07689439505338669,
+ "alone": {
+  "pictures": 96,
+  "water": 23,
+  "days": 33,
+  "recall": 0.9565217391304348,
+  "recall_ci": [
+   0.8398333333333333,
+   1.0
+  ],
+  "false_alarm": 0.3424657534246575,
+  "false_alarm_ci": [
+   0.14749829234972678,
+   0.5520872201492537
+  ],
+  "auroc": 0.8070279928528886,
+  "not_sure_on_water": 0.0,
+  "not_sure_on_clear": 0.0,
+  "missed": 0.043478260869565216,
+  "recall_night": 0.75,
+  "false_alarm_night": 0.1111111111111111,
+  "false_alarm_dry": 0.030303030303030304,
+  "false_alarm_wet": 0.6,
+  "false_alarm_puddle": 0.6
+ },
+ "both": {
+  "pictures": 96,
+  "water": 23,
+  "days": 33,
+  "recall": 0.9130434782608695,
+  "recall_ci": [
+   0.7916118421052631,
+   1.0
+  ],
+  "false_alarm": 0.0821917808219178,
+  "false_alarm_ci": [
+   0.014079616588419407,
+   0.16483799705449187
+  ],
+  "auroc": 0.9154258487194759,
+  "not_sure_on_water": 0.0,
+  "not_sure_on_clear": 0.0,
+  "missed": 0.08695652173913043,
+  "recall_night": 0.75,
+  "false_alarm_night": 0.0,
+  "false_alarm_dry": 0.0,
+  "false_alarm_wet": 0.2,
+  "false_alarm_puddle": 0.14285714285714285
+ }
+}

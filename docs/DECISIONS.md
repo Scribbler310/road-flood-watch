@@ -52,3 +52,5 @@
 28. **The locked camera is scored once, at the end of Phase 2,** with every table row fixed first. Until then `predict.py` and `ask_all.py` are run on `tune` only.
 29. **7 of 60 Caltrans views are left out** of the "no water" training pictures: water in sight, no road, or no video. Checked by eye on four pictures per camera, daytime only so far. The night pictures need the same check before use.
 30. **Second check uses vision models already in Ollama.** An answer that cannot be read counts as "not sure", never as clear.
+31. **The vision-language second check looks not worth keeping** (tuning cameras, 23 floods, six setups). As a second check none caught more floods than the water finder alone (22 of 23, 8% false alarms), and each takes about 3 s a picture. Scores are in `results/ask_*.json`. It stays in the table as something tried. Differences of one or two pictures could be chance.
+32. **Caltrans roads in training: open.** One third of each batch cut false alarms from 8% to 4% but caught 18 floods instead of 22. Only daytime roads so far. Try again with night roads and a smaller share.

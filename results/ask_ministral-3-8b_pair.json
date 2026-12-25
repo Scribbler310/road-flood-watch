@@ -1,0 +1,56 @@
+{
+ "model": "ask_ministral-3-8b_pair",
+ "eval_set": "eval_v2",
+ "commit": "ae85059",
+ "ms_per_picture": 3059.5,
+ "first_stage": "masks_only",
+ "cut": 0.07689439505338669,
+ "alone": {
+  "pictures": 96,
+  "water": 23,
+  "days": 33,
+  "recall": 0.7391304347826086,
+  "recall_ci": [
+   0.5217391304347826,
+   0.9230769230769231
+  ],
+  "false_alarm": 0.273972602739726,
+  "false_alarm_ci": [
+   0.1063749194068343,
+   0.42667073170731706
+  ],
+  "auroc": 0.7921381774865992,
+  "not_sure_on_water": 0.17391304347826086,
+  "not_sure_on_clear": 0.0273972602739726,
+  "missed": 0.08695652173913043,
+  "recall_night": 0.75,
+  "false_alarm_night": 0.16666666666666666,
+  "false_alarm_dry": 0.030303030303030304,
+  "false_alarm_wet": 0.6,
+  "false_alarm_puddle": 0.45714285714285713
+ },
+ "both": {
+  "pictures": 96,
+  "water": 23,
+  "days": 33,
+  "recall": 0.6956521739130435,
+  "recall_ci": [
+   0.4782091097308489,
+   0.9
+  ],
+  "false_alarm": 0.0547945205479452,
+  "false_alarm_ci": [
+   0.0,
+   0.12631881427707198
+  ],
+  "auroc": 0.8984514592019059,
+  "not_sure_on_water": 0.17391304347826086,
+  "not_sure_on_clear": 0.0273972602739726,
+  "missed": 0.13043478260869565,
+  "recall_night": 0.75,
+  "false_alarm_night": 0.0,
+  "false_alarm_dry": 0.0,
+  "false_alarm_wet": 0.0,
+  "false_alarm_puddle": 0.11428571428571428
+ }
+}
