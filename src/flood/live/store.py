@@ -36,6 +36,16 @@ class Store:
     def __init__(self, url: str):
         self.url, self.waiting = url, []
 
+    def statuses(self) -> dict[int, str]:
+        """The last logged status of each crossing, so a restart does not log the same closure again."""
+        with psycopg.connect(self.url, connect_timeout=5) as db:
+            db.execute(SCHEMA)
+            return dict(
+                db.execute(
+                    "SELECT DISTINCT ON (crossing_id) crossing_id, status FROM closure ORDER BY crossing_id, time DESC"
+                )
+            )
+
     def setup(self, cams: list[dict]) -> None:
         with psycopg.connect(self.url, connect_timeout=5) as db:
             db.execute(SCHEMA)

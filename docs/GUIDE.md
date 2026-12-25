@@ -211,3 +211,13 @@ FAILED: a "narrowest dry gap" score, meant to tell puddles from water across the
 FAILED: only 1 of 6 events found on CAM_CB_03. Cause, found by comparing with our own labels: the dataset calls puddles there "flooded" (DECISIONS 48).
 
 **Concept, event scoring:** a flood seen in 40 pictures is one event, not 40 successes. For a person at a screen, what counts is events found and alerts per week.
+
+### Starting the real log (2026-12-25)
+
+Outlines saved in `config/austin.json`. The trial monitor was stopped, its readings copied to `runs/trial_readings.csv` (not in git) and cleared from the database, then the monitor started without `--config`.
+
+**Verify:** `runs/logs/monitor.log` says "watching 20 cameras", and the dashboard shows 20.
+
+The monitor runs on Windows, not in Docker, so it stops when the PC sleeps or restarts. Start it again with the command above; each camera then needs 5 clear pictures, about 15 minutes, to relearn its clear view.
+
+FAILED: every restart logged the crossings that were already closed a second time. Found by reading `/api/closures` after a restart. Fix: the monitor now reads the last logged status from the database first. The repeated rows were deleted, keeping the earliest of each.

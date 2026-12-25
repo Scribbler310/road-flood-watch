@@ -71,6 +71,7 @@ class Monitor:
 
     def start(self) -> None:
         now = dt.datetime.now(dt.UTC)
+        self.status = self.store.statuses()
         self.slow(now)
         self.slow_at = time.monotonic()
         cams = []
@@ -135,7 +136,7 @@ if __name__ == "__main__":
     logging.getLogger("httpx").setLevel(logging.WARNING)
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config/austin.json", help="road outlines, made with scripts/outline.py")
-    config = json.loads(Path(ap.parse_args().config).read_text())
+    config = json.loads(Path(ap.parse_args().config).read_text(encoding="utf-8"))
     store = Store(f"postgresql://flood:{env('DB_PASSWORD')}@127.0.0.1:5441/flood")
     with austin.client() as http:
         m = Monitor(http, store, Trained(f"runs/{MODEL}/weights.pt"), config)
