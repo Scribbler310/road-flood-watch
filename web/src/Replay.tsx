@@ -12,7 +12,10 @@ export function Replay() {
   const { data, error } = useJson<Data>(name ? `/api/replays/${encodeURIComponent(name)}` : null)
   const [at, setAt] = useState(0)
   const [play, setPlay] = useState(false)
-  useEffect(() => { setAt(0) }, [name])
+  useEffect(() => { // open a little before the first alert
+    const first = data?.alerts[0]
+    setAt(first ? Math.max(0, data!.steps.findIndex(s => s.time >= first.started) - 12) : 0)
+  }, [data])
   useEffect(() => {
     if (!play || !data) return
     const t = window.setInterval(() => setAt(i => { if (i + 1 >= data.steps.length) { setPlay(false); return i } return i + 1 }), 250)

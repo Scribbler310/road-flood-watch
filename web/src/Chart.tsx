@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { clock, type Reading } from './api'
+import { clock, dayClock, type Reading } from './api'
 
 /** Score over time against the camera's own alarm line. Bands show when the alert was on; gaps when it could not see. */
 export function Chart({ steps, at, zone, onPick }: { steps: (Reading & { published?: string })[]; at?: number; zone?: string; onPick?: (i: number) => void }) {
@@ -37,7 +37,7 @@ export function Chart({ steps, at, zone, onPick }: { steps: (Reading & { publish
     return best
   }
   const shown = steps[over ?? at ?? steps.length - 1], pos = over ?? at
-  const zoneOf = (iso: string) => clock(iso, zone)
+  const zoneOf = (iso: string) => (span > 24 * 3600e3 ? dayClock : clock)(iso, zone)
   const known = steps.some(s => s.published)
   return (
     <figure>

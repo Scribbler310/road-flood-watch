@@ -82,6 +82,7 @@ dd { margin: 0; font-size: 21px; font-weight: 700; font-variant-numeric: tabular
 .replay main, main.replay { grid-column: 1 / -1; overflow-y: auto; display: grid; grid: auto 1fr / minmax(0, 1.5fr) minmax(340px, 1fr); gap: 0 24px; padding: 16px 20px; align-content: start; }
 .banner { grid-column: 1 / -1; background: var(--sign); padding: 9px 14px 6px; font-size: 17px; font-variant-numeric: tabular-nums; }
 .under input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--ink); }
+main.replay .picture { align-self: start; }
 .under { padding-top: 12px; } .under .verdict { margin-bottom: 14px; }
 @media (max-width: 860px) {
   .app { height: auto; min-height: 100dvh; grid: auto auto auto / minmax(0, 1fr); }
